@@ -1,0 +1,74 @@
+/* ===== Estilos do trabalho (o resto vem do style.css do Órbita) ===== */
+
+/* Partes por preencher: ficam a tracejado amarelo até o grupo escrever o texto e tirar a class "todo" */
+.todo {
+  border: 1.5px dashed #ffcf5a; border-radius: 12px; padding: .6em .9em;
+  color: #ffe6a6; background: rgba(255, 207, 90, .06);
+}
+.todo::before { content: "✏️ A preencher: "; font-weight: 700; color: #ffcf5a; }
+.todo.inline { display: inline; padding: .05em .45em; border-radius: 8px; }
+.todo.inline::before, dd.todo::before, li.todo::before, figcaption.todo::before { content: "✏️ "; }
+.todo-badge {
+  position: fixed; right: 16px; bottom: 16px; z-index: 50; cursor: pointer;
+  font: 600 .9rem var(--font); color: #1a1300; background: #ffcf5a;
+  border: 0; border-radius: 999px; padding: .6em 1em; box-shadow: 0 6px 24px rgba(0, 0, 0, .4);
+}
+
+.section-head h2, .outro h2 { margin-bottom: .3em; }
+.texto { max-width: 760px; margin: 0 auto; font-size: 1.08rem; line-height: 1.7; }
+.nota { color: var(--muted); font-size: .92rem; max-width: 760px; margin: 1.2em auto; text-align: center; }
+section > .todo { max-width: 760px; margin: 1.5em auto 0; }
+
+/* ficha do grupo */
+.ficha {
+  display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; max-width: 980px; margin: 0 auto;
+  padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--glass);
+}
+.ficha-dl { display: grid; gap: 10px; margin: 0; }
+.ficha-dl div { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 10px; }
+.ficha-dl dt { color: var(--muted); }
+.ficha-dl dd { margin: 0; font-weight: 600; }
+.membros { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+
+/* sol e maquete: foto + texto */
+.sol-box { display: grid; grid-template-columns: minmax(220px, 380px) 1fr; gap: 32px; align-items: start; max-width: 1000px; margin: 0 auto; }
+.factos { margin: 0 0 1em; padding-left: 1.2em; line-height: 1.9; }
+
+/* fotos: troca <figure class="foto vazia"><span>…</span> por <figure class="foto"><img src="img/marte.jpg" alt="Marte"> */
+.foto { margin: 0; display: grid; gap: 8px; }
+.foto img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; border: 1px solid var(--line); }
+.foto.vazia > span {
+  display: grid; place-items: center; aspect-ratio: 1; border-radius: 16px;
+  border: 1.5px dashed var(--line); color: var(--muted); background: rgba(255, 255, 255, .02); text-align: center; padding: 1em;
+}
+.foto figcaption { font-size: .82rem; color: var(--muted); }
+.galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 18px; max-width: 1100px; margin: 0 auto; }
+
+/* planetas anões: só 5 cartões */
+.grid.planets.anoes { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.anoes .card:not([data-p]) { cursor: default; }
+
+/* quiz */
+.quiz {
+  max-width: 680px; margin: 0 auto; padding: 28px; text-align: center;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--glass);
+}
+.quiz h3 { font-size: 1.35rem; margin: .3em 0 1em; }
+.quiz-n { color: var(--muted); margin: 0; font-size: .9rem; }
+.quiz-opcoes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.quiz-opcoes button {
+  font: 500 1rem var(--font); color: var(--ink); cursor: pointer; padding: .9em;
+  border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, .04);
+}
+.quiz-opcoes button:hover:not(:disabled) { border-color: var(--accent); }
+.quiz-opcoes button.certa { border-color: #5ad18a; background: rgba(90, 209, 138, .15); }
+.quiz-opcoes button.errada { border-color: #ff6b6b; background: rgba(255, 107, 107, .15); }
+.quiz-porque { margin: 1.2em 0 0; line-height: 1.6; }
+.quiz-porque .btn { margin-left: .6em; }
+.fontes-lista { display: grid; gap: 10px; padding-left: 1.4em; }
+
+@media (max-width: 760px) {
+  .ficha, .sol-box { grid-template-columns: 1fr; }
+  .quiz-opcoes { grid-template-columns: 1fr; }
+  .nav nav a { font-size: .85rem; }
+}
