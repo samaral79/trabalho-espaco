@@ -32,14 +32,6 @@ document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
 document.getElementById("ano").textContent = new Date().getFullYear();
 
-// ===== Cartões abrem o planeta no 3D =====
-document.querySelectorAll(".card[data-p]").forEach(card => {
-  card.addEventListener("click", () => {
-    scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-    dispatchEvent(new CustomEvent("focus-planet", { detail: card.dataset.p }));
-  });
-});
-
 // ===== Aviso de partes por preencher (desaparece quando já não houver .todo) =====
 const todos = document.querySelectorAll(".todo");
 if (todos.length) {

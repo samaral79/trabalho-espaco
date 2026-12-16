@@ -2,15 +2,15 @@
 // Para acrescentar uma pergunta, copia um bloco { ... } e muda o texto.
 // "certa" é o número da resposta certa, a contar do 0 (0 = primeira, 1 = segunda...).
 const PERGUNTAS = [
-  { pergunta: "Qual é o maior planeta do Sistema Solar?",
-    respostas: ["Saturno", "Júpiter", "Terra", "Neptuno"], certa: 1,
-    porque: "Júpiter é tão grande que caberiam lá dentro cerca de 1 300 Terras." },
-  { pergunta: "Em que ano Plutão deixou de ser considerado um planeta?",
-    respostas: ["1930", "1990", "2006", "2015"], certa: 2,
-    porque: "Em 2006 passou a ser um planeta anão." },
-  { pergunta: "Quantas luas tem Marte?",
-    respostas: ["Nenhuma", "Uma", "Duas", "Dezasseis"], certa: 2,
-    porque: "Marte tem duas luas pequenas: Fobos e Deimos." },
+  { pergunta: "Como se chama o risco de luz que um meteoroide faz ao entrar na atmosfera?",
+    respostas: ["Cometa", "Meteoro", "Meteorito", "Asteroide"], certa: 1,
+    porque: "É um meteoro, a que também chamamos estrela cadente. Só se chama meteorito se chegar ao chão." },
+  { pergunta: "De onde vem a maior parte dos meteoritos?",
+    respostas: ["Do Sol", "Da Lua", "Da cintura de asteroides", "De Saturno"], certa: 2,
+    porque: "A maior parte são bocados de asteroides da cintura entre Marte e Júpiter." },
+  { pergunta: "Qual destes tipos de meteorito é feito quase só de ferro e níquel?",
+    respostas: ["Rochoso", "Metálico", "Misto", "Gelado"], certa: 1,
+    porque: "Os metálicos são quase só ferro e níquel, por isso são muito pesados para o tamanho." },
 ];
 
 (function () {
