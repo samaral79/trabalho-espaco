@@ -12,7 +12,7 @@
     { n: { pt: "Sol", en: "Sun" }, g: 274, c: "#ffb347", sun: true },
     { n: { pt: "Mercúrio", en: "Mercury" }, g: 3.7, c: "#c9c3bb" },
     { n: { pt: "Vénus", en: "Venus" }, g: 8.87, c: "#ffd58a" },
-    { n: { pt: "Terra", en: "Earth" }, g: 9.81, c: "#6fc3ff" },
+    { n: { pt: "Terra", en: "Earth" }, g: 9.81, c: "#6fc3ff", earth: true },
     { n: { pt: "Lua", en: "Moon" }, g: 1.62, c: "#d6d6d6" },
     { n: { pt: "Marte", en: "Mars" }, g: 3.71, c: "#ff8a5c" },
     { n: { pt: "Júpiter", en: "Jupiter" }, g: 24.79, c: "#f2d2a9" },
@@ -32,9 +32,9 @@
       const weight = m * w.g / G_EARTH, jump = 40 * G_EARTH / w.g;
       const bar = Math.min(100, w.g / 24.79 * 100);
       const jumpTxt = w.sun
-        ? T({ pt: "Saltar? Derretias antes 🔥", en: "Jump? You'd melt first 🔥" })
-        : T({ pt: "Saltavas", en: "You'd jump" }) + " " + (jump >= 100 ? `${nf(jump / 100, 1)} m` : `${nf(jump)} cm`);
-      return `<article class="weigh-card${w.sun ? " sun" : ""}" style="--c:${w.c}">
+        ? T({ pt: "Não tem superfície onde saltar", en: "No surface to jump from" })
+        : T({ pt: "Saltarias", en: "You'd jump" }) + " " + (jump >= 100 ? `${nf(jump / 100, 1)} m` : `${nf(jump)} cm`);
+      return `<article class="weigh-card${w.sun ? " sun" : ""}${w.earth ? " earth" : ""}" style="--c:${w.c}">
         <header><i class="dot"></i><span>${esc(T(w.n))}</span><small>${nf(w.g, 2)} m/s²</small></header>
         <strong>${nf(weight, weight < 10 ? 1 : 0)} <em>kg</em></strong>
         <div class="weigh-bar"><span style="width:${bar}%"></span></div>

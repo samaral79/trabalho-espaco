@@ -1,4 +1,4 @@
-# Trabalho de grupo: o Sistema Solar 🪐
+# Trabalho de grupo: o Sistema Solar
 
 Página do trabalho sobre o espaço, feita com HTML, CSS e JavaScript (Three.js), sem build.
 O Sistema Solar 3D, os cartões dos planetas e o laboratório do peso vêm do Órbita.
@@ -11,7 +11,7 @@ O Sistema Solar 3D, os cartões dos planetas e o laboratório do peso vêm do Ó
 
 ## O que falta (para o grupo)
 
-Tudo o que está por preencher aparece na página **a tracejado amarelo** com ✏️, e o botão amarelo no canto diz quantas partes faltam (clica nele para saltar para a próxima).
+Tudo o que está por preencher aparece na página **com um contorno tracejado** e a etiqueta "A preencher", e o botão escuro no canto diz quantas partes faltam (clica nele para saltar para a próxima).
 
 Ver [COMO-PREENCHER.md](COMO-PREENCHER.md) para os passos.
 
@@ -28,10 +28,10 @@ e abre http://localhost:8765 (tem de ser por servidor, não a abrir o ficheiro, 
 | Ficheiro | Para quê |
 |---|---|
 | `index.html` | O texto todo da página |
-| `trabalho.css` | Estilos novos do trabalho (ficha, fotos, quiz, partes por preencher) |
-| `style.css` | Estilo do Órbita |
+| `trabalho.css` | Estilos do texto, ficha, fotos, quiz e partes por preencher |
+| `style.css` | Cores, letras, navegação, capa 3D, cartões e laboratório do peso |
 | `solar-core.js`, `solar.js` | Sistema Solar 3D |
 | `peso.js` | Laboratório "quanto pesavas noutro mundo" |
 | `quiz.js` | Perguntas do quiz |
-| `script.js` | Estrelas de fundo, animações e o aviso das partes por preencher |
+| `script.js` | Barra de navegação, entrada das secções e o aviso das partes por preencher |
 | `img/` | Onde pôr as fotos |

@@ -14,7 +14,7 @@ try { renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "hi
 
 if (renderer) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
-  renderer.setClearColor(0x070818); // opaco: não precisa de misturar com as estrelas 2D por trás
+  renderer.setClearColor(0x0b0c10); // opaco: não precisa de misturar com as estrelas 2D por trás
   host.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();

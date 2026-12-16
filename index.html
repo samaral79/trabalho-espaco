@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- ✏️ Muda o título quando o grupo escolher o nome do trabalho -->
+  <!-- Muda o título quando o grupo escolher o nome do trabalho -->
   <title>O Sistema Solar — Trabalho de grupo</title>
   <meta name="description" content="Trabalho de grupo sobre o Sistema Solar: o Sol, os planetas e os planetas anões, com um modelo 3D interativo.">
-  <meta name="theme-color" content="#05060f">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='22' fill='%23ffb347'/><ellipse cx='50' cy='50' rx='44' ry='12' fill='none' stroke='%237aa2ff' stroke-width='5' transform='rotate(-20 50 50)'/></svg>">
+  <meta name="theme-color" content="#0b0c10">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%230b0c10'/><circle cx='50' cy='50' r='20' fill='%23d99a4e'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="trabalho.css">
   <script type="importmap">
@@ -21,16 +21,13 @@
   </script>
 </head>
 <body>
-  <canvas id="stars" aria-hidden="true"></canvas>
-  <div class="nebula" aria-hidden="true"></div>
-
   <header class="nav">
-    <a href="#topo" class="logo"><span class="logo-dot"></span>SISTEMA SOLAR</a>
+    <a href="#topo" class="logo">Sistema Solar</a>
     <nav>
       <a href="#introducao">Introdução</a>
       <a href="#sol">Sol</a>
       <a href="#planetas">Planetas</a>
-      <a href="#anoes">Anões</a>
+      <a href="#anoes">Planetas anões</a>
       <a href="#maquete">Maquete</a>
       <a href="#quiz">Quiz</a>
       <a href="#fontes">Fontes</a>
@@ -46,17 +43,17 @@
       <div class="hero-inner">
         <div class="hero-text">
           <p class="eyebrow">Trabalho de grupo · <span class="todo inline">Disciplina</span></p>
-          <!-- ✏️ Título do trabalho -->
-          <h1>O nosso<br><span class="grad">Sistema Solar.</span></h1>
-          <p class="lead">Arrasta para rodar e clica no Sol, num planeta ou numa lua para lá ires.</p>
+          <!-- Título do trabalho -->
+          <h1>O nosso Sistema Solar</h1>
+          <p class="lead">Um modelo do Sol, dos planetas e das suas luas. Arrasta para rodar e clica num corpo para ver os dados dele.</p>
           <div class="cta">
-            <a href="#introducao" class="btn">Começar ✦</a>
-            <a href="#quiz" class="btn btn-ghost">Fazer o quiz →</a>
+            <a href="#introducao" class="btn">Ler o trabalho</a>
+            <a href="#quiz" class="btn btn-ghost">Fazer o quiz</a>
           </div>
         </div>
 
         <aside class="info" id="info" aria-live="polite">
-          <button class="info-close" data-close>← Voltar ao Sol</button>
+          <button class="info-close" data-close>Voltar ao Sol</button>
           <p class="eyebrow" data-k="type"></p>
           <h2 data-k="name"></h2>
           <p class="info-facto" data-k="fact"></p>
@@ -96,7 +93,7 @@
     <!-- ===== 01 INTRODUÇÃO ===== -->
     <section id="introducao" class="section">
       <header class="section-head reveal">
-        <p class="eyebrow">01 — Introdução</p>
+        <p class="eyebrow"><b>01</b>Introdução</p>
         <h2>De que trata este trabalho</h2>
       </header>
       <div class="texto reveal">
@@ -107,12 +104,12 @@
     <!-- ===== 02 O SOL ===== -->
     <section id="sol" class="section">
       <header class="section-head reveal">
-        <p class="eyebrow">02 — A nossa estrela</p>
+        <p class="eyebrow"><b>02</b>A nossa estrela</p>
         <h2>O Sol</h2>
-        <p>Clica no Sol lá em cima para o veres em 3D.</p>
+        <p>Para o ver no modelo 3D, clica no Sol no topo da página.</p>
       </header>
       <div class="sol-box reveal">
-        <figure class="foto vazia"><span>📷 Foto real do Sol</span><figcaption class="todo">Fonte da foto</figcaption></figure>
+        <figure class="foto vazia"><span>Fotografia do Sol</span><figcaption class="todo">Fonte da foto</figcaption></figure>
         <div>
           <ul class="factos">
             <li>Tem cerca de <strong>4,6 mil milhões de anos</strong>.</li>
@@ -128,9 +125,9 @@
     <!-- ===== 03 PLANETAS (cartões do Órbita) ===== -->
     <section id="planetas" class="section">
       <header class="section-head reveal">
-        <p class="eyebrow">03 — Os oito planetas</p>
+        <p class="eyebrow"><b>03</b>Os oito planetas</p>
         <h2>Os planetas</h2>
-        <p>Clica num cartão para o veres em 3D.</p>
+        <p>Do mais próximo ao mais afastado do Sol. Clica num planeta para o abrires no modelo 3D.</p>
       </header>
 
       <div class="grid planets">
@@ -138,49 +135,49 @@
           <div class="globe"></div>
           <h3>Mercúrio</h3>
           <p>O mais pequeno e o mais rápido. Um ano dura só 88 dias, mas um dia (de nascer do Sol a nascer do Sol) dura 176.</p>
-          <dl><div><dt>Distância</dt><dd>0,39 UA</dd></div><div><dt>Luas</dt><dd>0</dd></div></dl>
+          <dl><div><dt>Distância ao Sol</dt><dd>0,39 UA</dd></div><div><dt>Luas</dt><dd>0</dd></div></dl>
         </article>
         <article class="card reveal" data-p="venus" style="--c1:#ffd58a;--c2:#b8752c">
           <div class="globe"></div>
           <h3>Vénus</h3>
           <p>O planeta mais quente (465 °C), por causa do efeito de estufa. Roda ao contrário da maioria.</p>
-          <dl><div><dt>Distância</dt><dd>0,72 UA</dd></div><div><dt>Luas</dt><dd>0</dd></div></dl>
+          <dl><div><dt>Distância ao Sol</dt><dd>0,72 UA</dd></div><div><dt>Luas</dt><dd>0</dd></div></dl>
         </article>
         <article class="card reveal" data-p="terra" style="--c1:#6fc3ff;--c2:#1b4f9c">
           <div class="globe earth"></div>
           <h3>Terra</h3>
           <p>O único sítio conhecido com água líquida à superfície e com vida.</p>
-          <dl><div><dt>Distância</dt><dd>1 UA</dd></div><div><dt>Luas</dt><dd>1</dd></div></dl>
+          <dl><div><dt>Distância ao Sol</dt><dd>1 UA</dd></div><div><dt>Luas</dt><dd>1</dd></div></dl>
         </article>
         <article class="card reveal" data-p="marte" style="--c1:#ff8a5c;--c2:#8c2f14">
           <div class="globe"></div>
           <h3>Marte</h3>
           <p>Tem o Monte Olimpo, o maior vulcão do Sistema Solar, com cerca de 22 km de altura.</p>
-          <dl><div><dt>Distância</dt><dd>1,52 UA</dd></div><div><dt>Luas</dt><dd>2</dd></div></dl>
+          <dl><div><dt>Distância ao Sol</dt><dd>1,52 UA</dd></div><div><dt>Luas</dt><dd>2</dd></div></dl>
         </article>
         <article class="card reveal" data-p="jupiter" style="--c1:#f2d2a9;--c2:#a0663b">
           <div class="globe banded"></div>
           <h3>Júpiter</h3>
           <p>O maior planeta. A Grande Mancha Vermelha é uma tempestade maior do que a Terra.</p>
-          <dl><div><dt>Distância</dt><dd>5,2 UA</dd></div><div><dt>Luas</dt><dd>95+</dd></div></dl>
+          <dl><div><dt>Distância ao Sol</dt><dd>5,2 UA</dd></div><div><dt>Luas</dt><dd>95+</dd></div></dl>
         </article>
         <article class="card reveal" data-p="saturno" style="--c1:#f6e2b0;--c2:#b8975a">
           <div class="globe ringed"></div>
           <h3>Saturno</h3>
           <p>Os anéis mais famosos do Sistema Solar. É menos denso do que a água.</p>
-          <dl><div><dt>Distância</dt><dd>9,5 UA</dd></div><div><dt>Luas</dt><dd>274</dd></div></dl>
+          <dl><div><dt>Distância ao Sol</dt><dd>9,5 UA</dd></div><div><dt>Luas</dt><dd>274</dd></div></dl>
         </article>
         <article class="card reveal" data-p="urano" style="--c1:#b6f3f5;--c2:#3c9fb0">
           <div class="globe"></div>
           <h3>Úrano</h3>
           <p>Gira deitado de lado, por isso cada estação do ano dura cerca de 21 anos.</p>
-          <dl><div><dt>Distância</dt><dd>19,2 UA</dd></div><div><dt>Luas</dt><dd>29</dd></div></dl>
+          <dl><div><dt>Distância ao Sol</dt><dd>19,2 UA</dd></div><div><dt>Luas</dt><dd>29</dd></div></dl>
         </article>
         <article class="card reveal" data-p="neptuno" style="--c1:#7aa2ff;--c2:#1c2f8f">
           <div class="globe"></div>
           <h3>Neptuno</h3>
           <p>Ventos de 2 000 km/h, os mais rápidos do Sistema Solar. É o planeta mais distante do Sol.</p>
-          <dl><div><dt>Distância</dt><dd>30 UA</dd></div><div><dt>Luas</dt><dd>16</dd></div></dl>
+          <dl><div><dt>Distância ao Sol</dt><dd>30 UA</dd></div><div><dt>Luas</dt><dd>16</dd></div></dl>
         </article>
       </div>
       <p class="nota reveal">1 UA (unidade astronómica) é a distância média da Terra ao Sol: cerca de 150 milhões de km.</p>
@@ -190,15 +187,15 @@
     <!-- ===== 04 PLANETAS ANÕES ===== -->
     <section id="anoes" class="section">
       <header class="section-head reveal">
-        <p class="eyebrow">04 — Os mais pequenos</p>
+        <p class="eyebrow"><b>04</b>Os mais pequenos</p>
         <h2>Planetas anões</h2>
-        <p>São redondos e andam à volta do Sol, mas não "limparam" a sua órbita de outros objetos.</p>
+        <p>Também são redondos e andam à volta do Sol, mas partilham a órbita com outros objetos. É isso que os separa dos planetas.</p>
       </header>
       <div class="grid planets anoes">
         <article class="card reveal" data-p="plutao" style="--c1:#d9c2a0;--c2:#8a5a3a">
           <div class="globe"></div>
           <h3>Plutão</h3>
-          <p>Foi considerado planeta até 2006. Fica na Cintura de Kuiper. Clica para o veres em 3D.</p>
+          <p>Foi considerado planeta até 2006. Fica na Cintura de Kuiper e é o único destes que está no modelo 3D.</p>
         </article>
         <article class="card reveal" style="--c1:#b8b2aa;--c2:#5a554f">
           <div class="globe"></div>
@@ -227,30 +224,30 @@
     <!-- ===== 05 GALERIA DE FOTOS REAIS ===== -->
     <section id="fotos" class="section">
       <header class="section-head reveal">
-        <p class="eyebrow">05 — Fotos reais</p>
+        <p class="eyebrow"><b>05</b>Fotografias</p>
         <h2>Como são de verdade</h2>
-        <p>O 3D é desenhado. Aqui ficam fotografias tiradas por sondas e telescópios.</p>
+        <p>O modelo 3D é uma ilustração. Estas fotografias foram tiradas por sondas e telescópios.</p>
       </header>
       <div class="galeria reveal">
-        <figure class="foto vazia"><span>📷 Mercúrio</span><figcaption class="todo">Fonte</figcaption></figure>
-        <figure class="foto vazia"><span>📷 Vénus</span><figcaption class="todo">Fonte</figcaption></figure>
-        <figure class="foto vazia"><span>📷 Terra</span><figcaption class="todo">Fonte</figcaption></figure>
-        <figure class="foto vazia"><span>📷 Marte</span><figcaption class="todo">Fonte</figcaption></figure>
-        <figure class="foto vazia"><span>📷 Júpiter</span><figcaption class="todo">Fonte</figcaption></figure>
-        <figure class="foto vazia"><span>📷 Saturno</span><figcaption class="todo">Fonte</figcaption></figure>
-        <figure class="foto vazia"><span>📷 Úrano</span><figcaption class="todo">Fonte</figcaption></figure>
-        <figure class="foto vazia"><span>📷 Neptuno</span><figcaption class="todo">Fonte</figcaption></figure>
+        <figure class="foto vazia"><span>Mercúrio</span><figcaption class="todo">Fonte</figcaption></figure>
+        <figure class="foto vazia"><span>Vénus</span><figcaption class="todo">Fonte</figcaption></figure>
+        <figure class="foto vazia"><span>Terra</span><figcaption class="todo">Fonte</figcaption></figure>
+        <figure class="foto vazia"><span>Marte</span><figcaption class="todo">Fonte</figcaption></figure>
+        <figure class="foto vazia"><span>Júpiter</span><figcaption class="todo">Fonte</figcaption></figure>
+        <figure class="foto vazia"><span>Saturno</span><figcaption class="todo">Fonte</figcaption></figure>
+        <figure class="foto vazia"><span>Úrano</span><figcaption class="todo">Fonte</figcaption></figure>
+        <figure class="foto vazia"><span>Neptuno</span><figcaption class="todo">Fonte</figcaption></figure>
       </div>
     </section>
 
     <!-- ===== 06 A MAQUETE ===== -->
     <section id="maquete" class="section">
       <header class="section-head reveal">
-        <p class="eyebrow">06 — A nossa maquete</p>
+        <p class="eyebrow"><b>06</b>Trabalho manual</p>
         <h2>A maquete</h2>
       </header>
       <div class="sol-box reveal">
-        <figure class="foto vazia"><span>📷 Foto da maquete</span></figure>
+        <figure class="foto vazia"><span>Fotografia da maquete</span></figure>
         <p class="todo">Como fizemos a maquete: materiais, escala, quanto tempo demorou e quem fez o quê.</p>
       </div>
     </section>
@@ -258,9 +255,9 @@
     <!-- ===== 07 LABORATÓRIO (vem do Órbita) ===== -->
     <section id="peso" class="section">
       <header class="section-head reveal">
-        <p class="eyebrow">07 — Experimenta</p>
-        <h2>Quanto pesavas noutro mundo?</h2>
-        <p>Mete o teu peso. A tua massa é sempre a mesma; o que muda é a gravidade.</p>
+        <p class="eyebrow"><b>07</b>Experiência</p>
+        <h2>Quanto pesarias noutro mundo?</h2>
+        <p>Indica o teu peso. A tua massa não muda de um sítio para o outro: o que muda é a força da gravidade.</p>
       </header>
       <div class="weigh reveal">
         <div class="weigh-input">
@@ -271,16 +268,16 @@
           </div>
         </div>
         <div class="weigh-grid" id="weigh-grid"></div>
-        <p class="weigh-foot">"Peso" aqui é o que uma balança mostraria. O salto parte de um salto de 40 cm na Terra.</p>
+        <p class="weigh-foot">O peso é o que uma balança mostraria em cada sítio. A altura do salto parte de um salto de 40 cm na Terra.</p>
       </div>
     </section>
 
     <!-- ===== 08 QUIZ ===== -->
     <section id="quiz" class="section">
       <header class="section-head reveal">
-        <p class="eyebrow">08 — Quiz</p>
-        <h2>Põe-te à prova</h2>
-        <p>Responde às perguntas e vê quantas acertas.</p>
+        <p class="eyebrow"><b>08</b>Quiz</p>
+        <h2>Perguntas rápidas</h2>
+        <p>Escolhe uma resposta em cada pergunta. No fim aparece quantas acertaste.</p>
       </header>
       <div class="quiz reveal" id="quiz-box" aria-live="polite"></div>
       <p class="todo reveal">Acrescentem perguntas no ficheiro quiz.js (há 3 de exemplo).</p>
@@ -288,9 +285,11 @@
 
     <!-- ===== 09 CONCLUSÃO ===== -->
     <section id="conclusao" class="section">
-      <div class="outro reveal">
-        <p class="eyebrow">09 — Conclusão</p>
+      <header class="section-head reveal">
+        <p class="eyebrow"><b>09</b>Conclusão</p>
         <h2>O que aprendemos</h2>
+      </header>
+      <div class="texto reveal">
         <p class="todo">Escrevam aqui a conclusão: o que aprenderam, o que vos surpreendeu e o que gostavam de saber mais.</p>
       </div>
     </section>
@@ -298,7 +297,7 @@
     <!-- ===== 10 FONTES ===== -->
     <section id="fontes" class="section">
       <header class="section-head reveal">
-        <p class="eyebrow">10 — Fontes</p>
+        <p class="eyebrow"><b>10</b>Fontes</p>
         <h2>Bibliografia</h2>
         <p>Onde fomos buscar a informação e as imagens.</p>
       </header>
@@ -308,9 +307,9 @@
           <li class="todo">Fonte 2</li>
           <li class="todo">Fonte 3</li>
         </ol>
-        <p class="nota">Sugestões para procurar: o site da NASA sobre o Sistema Solar, o site da ESA e o manual da disciplina.</p>
+        <p class="nota">Bons sítios por onde começar: o site da NASA sobre o Sistema Solar, o site da ESA e o manual da disciplina.</p>
         <h3 class="sub-head">Uso de inteligência artificial</h3>
-        <p class="todo">Digam em que partes usaram IA e para quê (a professora permite, mas fica bem declarar).</p>
+        <p class="todo">Digam em que partes usaram IA e para quê (a professora permite, mas convém declarar).</p>
         <p class="nota">O modelo 3D e o laboratório do peso foram feitos com HTML, CSS e JavaScript (Three.js).</p>
       </div>
     </section>
@@ -318,7 +317,7 @@
 
   <footer class="foot">
     <p>© <span id="ano"></span> · Trabalho de grupo · <span class="todo inline">Escola</span></p>
-    <a href="#topo">Voltar ao topo ↑</a>
+    <a href="#topo">Voltar ao topo</a>
   </footer>
 
   <script src="script.js"></script>

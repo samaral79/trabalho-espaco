@@ -1,6 +1,6 @@
 # Como preencher o trabalho
 
-Todas as partes por preencher no `index.html` têm `class="todo"`. Quando escreverem o texto, **tirem o `todo`** da class (ou a class toda) e o tracejado amarelo desaparece. Quando já não houver nenhum, o botão "Faltam X partes" também desaparece sozinho.
+Todas as partes por preencher no `index.html` têm `class="todo"`. Quando escreverem o texto, **tirem o `todo`** da class (ou a class toda) e o contorno tracejado desaparece. Quando já não houver nenhum, o botão "Faltam X partes" também desaparece sozinho.
 
 Exemplo:
 
@@ -30,7 +30,7 @@ Exemplo:
 2. No `index.html`, troquem:
 
 ```html
-<figure class="foto vazia"><span>📷 Marte</span><figcaption class="todo">Fonte</figcaption></figure>
+<figure class="foto vazia"><span>Marte</span><figcaption class="todo">Fonte</figcaption></figure>
 ```
 
 por:

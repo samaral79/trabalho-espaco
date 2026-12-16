@@ -21,7 +21,7 @@ const PERGUNTAS = [
 
   function mostrar() {
     if (i >= PERGUNTAS.length) {
-      box.innerHTML = `<p class="quiz-n">Fim!</p><h3>Acertaste ${pontos} de ${PERGUNTAS.length}.</h3>
+      box.innerHTML = `<p class="quiz-n">Resultado</p><h3>Acertaste ${pontos} de ${PERGUNTAS.length}</h3>
         <button class="btn" type="button" data-de-novo>Tentar outra vez</button>`;
       box.querySelector("[data-de-novo]").addEventListener("click", () => { i = 0; pontos = 0; mostrar(); });
       return;
@@ -43,8 +43,8 @@ const PERGUNTAS = [
     if (n === q.certa) pontos++;
     const p = box.querySelector(".quiz-porque");
     p.hidden = false;
-    p.innerHTML = `${n === q.certa ? "✅ Certo!" : "❌ Não é essa."} ${esc(q.porque || "")}
-      <button class="btn btn-sm" type="button" data-seguinte>${i + 1 < PERGUNTAS.length ? "Seguinte →" : "Ver resultado"}</button>`;
+    p.innerHTML = `<span><b>${n === q.certa ? "Certo." : "Não é essa."}</b> ${esc(q.porque || "")}</span>
+      <button class="btn btn-sm" type="button" data-seguinte>${i + 1 < PERGUNTAS.length ? "Seguinte" : "Ver resultado"}</button>`;
     p.querySelector("[data-seguinte]").addEventListener("click", () => { i++; mostrar(); });
   }
 

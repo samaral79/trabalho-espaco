@@ -25,20 +25,20 @@ export const PLANETS = [
   { id: "terra", name: { pt: "Terra", en: "Earth" }, of: { pt: "da Terra", en: "Earth" },
     type: { pt: "Planeta rochoso", en: "Rocky planet" }, r: 1, d: 12.5, per: 1, rot: 1, tilt: .41, cor: "#6fc3ff",
     au: 1, days: 365, moonCount: "1", diam: 12742,
-    fact: { pt: "O único sítio conhecido com oceanos líquidos à superfície — e com vida. Estás aqui.",
-            en: "The only known place with liquid oceans on the surface — and life. You are here." },
+    fact: { pt: "O único sítio conhecido com oceanos de água líquida à superfície e com vida.",
+            en: "The only known place with liquid water oceans on its surface, and with life." },
     tex: { kind: "earth" }, moonBase: 2.2, moonGap: .5,
     moons: [{ id: "lua", name: { pt: "Lua", en: "Moon" }, diam: 3474, per: 27.3, disc: { pt: "Pré-história", en: "Prehistory" },
       fact: { pt: "Afasta-se da Terra 3,8 cm por ano.", en: "It drifts 3.8 cm farther from Earth every year." }, c: ROCK_GREY }] },
   { id: "marte", name: { pt: "Marte", en: "Mars" }, of: { pt: "de Marte", en: "Mars" },
     type: { pt: "Planeta rochoso", en: "Rocky planet" }, r: .6, d: 15.5, per: 1.88, rot: .97, tilt: .44, cor: "#ff8a5c",
     au: 1.52, days: 687, moonCount: "2", diam: 6779,
-    fact: { pt: "Tem o Monte Olimpo, o maior vulcão do Sistema Solar: ~22 km de altura.",
+    fact: { pt: "Tem o Monte Olimpo, o maior vulcão do Sistema Solar, com cerca de 22 km de altura.",
             en: "Home to Olympus Mons, the largest volcano in the Solar System: about 22 km high." },
     tex: { kind: "rock", c: ["#b5532e", "#d9774a", "#8c3a1d", "#c96a3f"], caps: true }, moonBase: 1.9, moonGap: .45,
     moons: [
       { id: "fobos", name: { pt: "Fobos", en: "Phobos" }, diam: 22, per: .32, disc: 1877, c: ["#6b5e52", "#8a7b6c", "#4e443b"],
-        fact: { pt: "Está a cair lentamente para Marte; daqui a ~50 milhões de anos desfaz-se num anel.", en: "It is slowly spiralling into Mars; in ~50 million years it will break into a ring." } },
+        fact: { pt: "Está a cair lentamente para Marte; daqui a uns 50 milhões de anos desfaz-se num anel.", en: "It is slowly spiralling into Mars; in ~50 million years it will break into a ring." } },
       { id: "deimos", name: { pt: "Deimos", en: "Deimos" }, diam: 12, per: 1.26, disc: 1877, c: ["#8a7d70", "#a39584", "#6b5f53"],
         fact: { pt: "Tão pequena que, vista de Marte, parece só uma estrela brilhante.", en: "So small that, from Mars, it looks like just a bright star." } }] },
   { id: "jupiter", name: { pt: "Júpiter", en: "Jupiter" }, of: { pt: "de Júpiter", en: "Jupiter" },
@@ -51,7 +51,7 @@ export const PLANETS = [
       { id: "io", name: { pt: "Io", en: "Io" }, diam: 3643, per: 1.77, disc: 1610, c: ["#e8d36a", "#f2e6a0", "#c98a2a", "#a35a1a"],
         fact: { pt: "O sítio com mais vulcões ativos do Sistema Solar.", en: "The most volcanically active place in the Solar System." } },
       { id: "europa", name: { pt: "Europa", en: "Europa" }, diam: 3122, per: 3.55, disc: 1610, c: ["#e9e0cf", "#c9b08a", "#f5efe2", "#a8875a"],
-        fact: { pt: "Esconde um oceano salgado debaixo do gelo — um dos melhores sítios para procurar vida.", en: "Hides a salty ocean beneath its ice — one of the best places to look for life." } },
+        fact: { pt: "Tem um oceano de água salgada debaixo do gelo. É um dos sítios onde se procura vida.", en: "Hides a salty ocean beneath its ice — one of the best places to look for life." } },
       { id: "ganimedes", name: { pt: "Ganimedes", en: "Ganymede" }, diam: 5268, per: 7.15, disc: 1610, c: ["#9a8f80", "#c8bfae", "#6e6458"],
         fact: { pt: "A maior lua do Sistema Solar: maior que Mercúrio e com campo magnético próprio.", en: "The largest moon in the Solar System: bigger than Mercury, with its own magnetic field." } },
       { id: "calisto", name: { pt: "Calisto", en: "Callisto" }, diam: 4821, per: 16.7, disc: 1610, c: ["#5e564c", "#8a8070", "#3e3830"],
@@ -59,7 +59,7 @@ export const PLANETS = [
   { id: "saturno", name: { pt: "Saturno", en: "Saturn" }, of: { pt: "de Saturno", en: "Saturn" },
     type: { pt: "Gigante gasoso", en: "Gas giant" }, r: 2.2, d: 42, per: 29.4, rot: 2.2, tilt: .47, cor: "#f6e2b0", rings: true,
     au: 9.5, days: 10759, moonCount: "274", diam: 116460,
-    fact: { pt: "É menos denso que a água. Os anéis têm 280 000 km de largura mas só ~10 m de espessura.",
+    fact: { pt: "É menos denso que a água. Os anéis têm 280 000 km de largura mas só uns 10 m de espessura.",
             en: "Less dense than water. Its rings are 280,000 km wide but only about 10 m thick." },
     tex: { kind: "gas", bands: 14, c: ["#f3e3bd", "#d8bd87", "#c4a46a", "#efd9a8"] }, moonBase: 2.7, moonGap: .55,
     moons: [
@@ -85,7 +85,7 @@ export const PLANETS = [
     tex: { kind: "gas", bands: 4, c: ["#a8e6ec", "#c4f1f4", "#8fd3dc"] }, moonBase: 1.9, moonGap: .45,
     moons: [
       { id: "miranda", name: { pt: "Miranda", en: "Miranda" }, diam: 472, per: 1.41, disc: 1948, c: ICY,
-        fact: { pt: "Tem Verona Rupes, uma falésia de ~20 km — das mais altas do Sistema Solar.", en: "Home to Verona Rupes, a ~20 km cliff — one of the tallest in the Solar System." } },
+        fact: { pt: "Tem Verona Rupes, uma falésia com cerca de 20 km, das mais altas do Sistema Solar.", en: "Home to Verona Rupes, a ~20 km cliff — one of the tallest in the Solar System." } },
       { id: "ariel", name: { pt: "Ariel", en: "Ariel" }, diam: 1158, per: 2.52, disc: 1851, c: ICY,
         fact: { pt: "A superfície mais jovem e brilhante das luas de Úrano.", en: "The youngest, brightest surface among Uranus's moons." } },
       { id: "umbriel", name: { pt: "Umbriel", en: "Umbriel" }, diam: 1169, per: 4.14, disc: 1851, c: ["#5a5652", "#76716b", "#45413d"],
@@ -101,7 +101,7 @@ export const PLANETS = [
             en: "Winds of 2,000 km/h, the fastest in the Solar System. It has completed just one orbit since it was discovered." },
     tex: { kind: "gas", bands: 8, c: ["#3b5fd9", "#5a7ff0", "#2a44a8", "#4c6fe0"], spot: "#1c2a6b" }, moonBase: 2.2, moonGap: .5,
     moons: [{ id: "tritao", name: { pt: "Tritão", en: "Triton" }, diam: 2707, per: 5.88, retro: true, disc: 1846, c: ["#e6d2c8", "#c7a9a0", "#f2e8e2"],
-      fact: { pt: "Orbita ao contrário — provavelmente um objeto da Cintura de Kuiper capturado.", en: "It orbits backwards — probably a captured Kuiper Belt object." } }] },
+      fact: { pt: "Orbita ao contrário. Deve ter sido um objeto da Cintura de Kuiper capturado por Neptuno.", en: "It orbits backwards — probably a captured Kuiper Belt object." } }] },
   { id: "plutao", name: { pt: "Plutão", en: "Pluto" }, of: { pt: "de Plutão", en: "Pluto" },
     type: { pt: "Planeta anão", en: "Dwarf planet" }, r: .3, d: 74, per: 248, rot: -.16, tilt: 2.1, incl: .3, cor: "#d9c2a0",
     au: 39.5, days: 90560, moonCount: "5", diam: 2377,
@@ -503,6 +503,13 @@ export class SolarSystem {
   }
 }
 
+// ícones (lucide, 16 px, traço 1,5)
+const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON_PLAY = svg('<polygon points="6 3 20 12 6 21 6 3"/>');
+const ICON_PAUSE = svg('<rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/>');
+const ICON_MINUS = svg('<path d="M5 12h14"/>');
+const ICON_PLUS = svg('<path d="M5 12h14"/><path d="M12 5v14"/>');
+
 // ---------- UI partilhada: barra de corpos, ficha, pausa (troca de sistema com ui.setSystem) ----------
 export function bindUI(system, { root, info, dock, reduce }) {
   const state = { paused: !!reduce, system: null };
@@ -511,8 +518,8 @@ export function bindUI(system, { root, info, dock, reduce }) {
   // barra do tempo: pausa · velocidade · data simulada · hoje · escala real
   const bar = document.createElement("div");
   bar.className = "timebar";
-  bar.innerHTML = `<button class="t-pause"></button><button class="t-slow" aria-label="−">−</button><span class="t-speed"></span>` +
-    `<button class="t-fast" aria-label="+">+</button><span class="t-date"></span><button class="t-now"></button><button class="t-real"></button>`;
+  bar.innerHTML = `<button class="t-pause"></button><button class="t-slow" aria-label="Mais devagar">${ICON_MINUS}</button><span class="t-speed"></span>` +
+    `<button class="t-fast" aria-label="Mais depressa">${ICON_PLUS}</button><span class="t-date"></span><button class="t-now"></button><button class="t-real"></button>`;
   dock.before(bar);
   const $b = c => bar.querySelector(c), pause = $b(".t-pause");
   const dateFmt = () => new Intl.DateTimeFormat(window.i18n?.lang === "en" ? "en-GB" : "pt-PT", { day: "numeric", month: "short", year: "numeric" });
@@ -520,19 +527,20 @@ export function bindUI(system, { root, info, dock, reduce }) {
   const tickDate = () => {
     const d = new Date(J2000 + state.system.simDays * 864e5);
     const txt = isNaN(d) ? "∞" : fmt.format(d);
-    if (txt !== lastDate) { $b(".t-date").textContent = "📅 " + txt; lastDate = txt; }
+    if (txt !== lastDate) { $b(".t-date").textContent = txt; lastDate = txt; }
   };
   setInterval(tickDate, 150);
   const syncBar = () => {
     const s = state.system;
-    pause.textContent = state.paused ? "▶" : "⏸";
+    pause.innerHTML = state.paused ? ICON_PLAY : ICON_PAUSE;
     pause.setAttribute("aria-label", T(state.paused ? { pt: "Retomar", en: "Resume" } : { pt: "Pausar", en: "Pause" }));
     $b(".t-speed").textContent = T(s.speedName);
     $b(".t-slow").disabled = s.speedIdx <= 0; $b(".t-fast").disabled = s.speedIdx >= s.maxSpeedIdx;
     $b(".t-now").textContent = T({ pt: "Hoje", en: "Today" });
     const real = $b(".t-real");
     real.hidden = !s.data.real;
-    real.textContent = T(s.realTarget ? { pt: "◉ Escala real", en: "◉ Real scale" } : { pt: "○ Escala real", en: "○ Real scale" });
+    real.textContent = T({ pt: "Escala real", en: "Real scale" });
+    real.setAttribute("aria-pressed", !!s.realTarget);
     real.classList.toggle("on", !!s.realTarget);
     root.classList.toggle("real-scale", !!s.realTarget);
     lastDate = ""; tickDate();
@@ -544,14 +552,14 @@ export function bindUI(system, { root, info, dock, reduce }) {
   const note = document.createElement("p");
   note.className = "scale-note";
   root.appendChild(note);
-  const syncNote = () => { note.textContent = T({ pt: "Tamanhos e distâncias reais: os planetas são pontinhos perdidos no escuro — segue os nomes.", en: "Real sizes and distances: the planets are tiny specks in the dark — follow the names." }); };
+  const syncNote = () => { note.textContent = T({ pt: "Com tamanhos e distâncias reais, os planetas ficam minúsculos. Segue os nomes para os encontrar.", en: "At real sizes and distances the planets become tiny. Follow the names to find them." }); };
   syncNote();
 
   // no telemóvel a ficha fica recolhida: só tipo + nome; "+ detalhes" abre o resto
   const more = document.createElement("button");
   more.className = "info-more"; more.type = "button";
   info.querySelector("[data-k=name]").after(more);
-  const moreLabel = () => { more.textContent = T(info.classList.contains("open") ? { pt: "− menos", en: "− less" } : { pt: "+ detalhes", en: "+ details" }); };
+  const moreLabel = () => { more.textContent = T(info.classList.contains("open") ? { pt: "Menos", en: "Less" } : { pt: "Mais detalhes", en: "More details" }); };
   more.addEventListener("click", () => { info.classList.toggle("open"); moreLabel(); });
 
   const fill = () => {
