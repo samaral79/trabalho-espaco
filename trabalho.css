@@ -8,7 +8,6 @@
 .todo::before { content: "A preencher: "; font-weight: 600; }
 .todo.inline { display: inline; padding: 2px 8px; border-radius: 4px; }
 .todo.inline::before, dd.todo::before, li.todo::before, figcaption.todo::before { content: none; }
-.hero .todo.inline { color: #e6c79c; background: transparent; border-color: rgba(230, 199, 156, .5); }
 .todo-badge {
   position: fixed; right: 16px; bottom: 16px; z-index: 50; cursor: pointer; height: 36px; padding: 0 14px;
   font: 500 .875rem var(--font); color: var(--paper); background: var(--ink);

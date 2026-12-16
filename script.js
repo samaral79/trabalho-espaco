@@ -1,12 +1,5 @@
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// ===== Nav ao fazer scroll =====
-const nav = document.querySelector(".nav");
-// por cima da capa escura a barra é transparente; quando se chega ao texto passa a ter fundo de papel
-const hero = document.querySelector(".hero");
-const syncNav = () => nav.classList.toggle("scrolled", scrollY > hero.offsetHeight - nav.offsetHeight);
-addEventListener("scroll", syncNav, { passive: true }); addEventListener("resize", syncNav); syncNav();
-
 // ===== Reveal + contadores =====
 const fmt = { format: n => new Intl.NumberFormat(window.i18n?.lang === "en" ? "en-GB" : "pt-PT").format(n) };
 addEventListener("langchange", () => document.querySelectorAll("[data-count].done").forEach(el => { el.textContent = fmt.format(+el.dataset.count); }));

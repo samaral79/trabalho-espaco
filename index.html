@@ -6,19 +6,13 @@
   <!-- Muda o título quando o grupo escolher o nome do trabalho -->
   <title>Meteoritos · Trabalho de grupo</title>
   <meta name="description" content="Trabalho de grupo sobre meteoritos: o que são, de onde vêm, de que são feitos e os impactos mais conhecidos.">
-  <meta name="theme-color" content="#0b0c10">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%230b0c10'/><circle cx='50' cy='50' r='20' fill='%23d99a4e'/></svg>">
+  <meta name="theme-color" content="#f7f4ee">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231f1b16'/><circle cx='50' cy='50' r='18' fill='%23c98a4a'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="trabalho.css">
-  <script type="importmap">
-    { "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-    } }
-  </script>
 </head>
 <body>
   <header class="nav">
@@ -35,34 +29,32 @@
   </header>
 
   <main id="topo">
-    <!-- ===== CAPA COM O SISTEMA SOLAR 3D (vem do Órbita) ===== -->
+    <!-- ===== CAPA ===== -->
     <section class="hero">
-      <div id="solar" class="solar"></div>
-      <div id="labels" class="labels"></div>
-
-      <div class="hero-inner">
-        <div class="hero-text">
-          <p class="eyebrow">Trabalho de grupo · <span class="todo inline">Disciplina</span></p>
-          <!-- Título do trabalho -->
-          <h1>Meteoritos</h1>
-          <p class="lead">Rochas do espaço que chegam à Terra. A maior parte vem da cintura de asteroides, entre Marte e Júpiter, que podes ver neste modelo.</p>
-          <div class="cta">
-            <a href="#introducao" class="btn">Ler o trabalho</a>
-            <a href="#quiz" class="btn btn-ghost">Fazer o quiz</a>
-          </div>
+      <div class="hero-text">
+        <p class="eyebrow">Trabalho de grupo · <span class="todo inline">Disciplina</span></p>
+        <!-- Título do trabalho -->
+        <h1>Meteoritos</h1>
+        <p class="lead">O que são, de onde vêm, de que são feitos e o que acontece quando caem na Terra.</p>
+        <div class="cta">
+          <a href="#introducao" class="btn">Ler o trabalho</a>
+          <a href="#quiz" class="btn btn-ghost">Fazer o quiz</a>
         </div>
-
-        <aside class="info" id="info" aria-live="polite">
-          <button class="info-close" data-close>Voltar ao Sol</button>
-          <p class="eyebrow" data-k="type"></p>
-          <h2 data-k="name"></h2>
-          <p class="info-facto" data-k="fact"></p>
-          <dl data-k="stats"></dl>
-          <div class="moons" data-k="moons"></div>
-        </aside>
       </div>
-
-      <div class="dock" id="dock" role="toolbar" aria-label="Escolher corpo celeste"></div>
+      <nav class="indice" aria-label="Índice">
+        <p class="eyebrow">Índice</p>
+        <ol>
+          <li><a href="#introducao"><b>01</b>Introdução</a></li>
+          <li><a href="#o-que-sao"><b>02</b>Meteoroide, meteoro ou meteorito</a></li>
+          <li><a href="#tipos"><b>03</b>Tipos de meteoritos</a></li>
+          <li><a href="#impactos"><b>04</b>Impactos famosos</a></li>
+          <li><a href="#fotos"><b>05</b>Fotografias</a></li>
+          <li><a href="#maquete"><b>06</b>A maquete</a></li>
+          <li><a href="#quiz"><b>07</b>Quiz</a></li>
+          <li><a href="#conclusao"><b>08</b>Conclusão</a></li>
+          <li><a href="#fontes"><b>09</b>Fontes</a></li>
+        </ol>
+      </nav>
     </section>
 
     <!-- ===== QUEM FEZ ===== -->
@@ -123,7 +115,7 @@
           <p>O que sobra e chega ao chão. A maior parte dos meteoroides arde por completo antes disso.</p>
         </article>
       </div>
-      <p class="nota reveal">De onde vêm: quase todos são bocados de asteroides, da cintura entre Marte e Júpiter que se vê no modelo 3D lá em cima. Alguns vêm de cometas, e há uns poucos que vieram da Lua e de Marte.</p>
+      <p class="nota reveal">De onde vêm: quase todos são bocados de asteroides, da cintura que fica entre Marte e Júpiter. Alguns vêm de cometas, e há uns poucos que vieram da Lua e de Marte.</p>
       <p class="todo reveal">Texto do grupo sobre a diferença entre asteroides, cometas e meteoroides, e sobre as chuvas de meteoros (as Perseidas, em agosto, por exemplo).</p>
     </section>
 
@@ -247,7 +239,7 @@
         <p class="nota">Bons sítios por onde começar: as páginas da NASA e da ESA sobre asteroides e meteoritos, e o manual da disciplina.</p>
         <h3 class="sub-head">Uso de inteligência artificial</h3>
         <p class="todo">Digam em que partes usaram IA e para quê (a professora permite, mas convém declarar).</p>
-        <p class="nota">O modelo 3D foi feito com HTML, CSS e JavaScript (Three.js).</p>
+        <p class="nota">A página foi feita com HTML, CSS e JavaScript.</p>
       </div>
     </section>
   </main>
@@ -259,6 +251,5 @@
 
   <script src="script.js"></script>
   <script src="quiz.js"></script>
-  <script type="module" src="solar.js"></script>
 </body>
 </html>
