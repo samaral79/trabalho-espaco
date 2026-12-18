@@ -1,9 +1,13 @@
 // ===== Quiz no projetor =====
-// Usa as mesmas perguntas do quiz.js (PERGUNTAS). Quem apresenta clica na resposta que a turma escolher.
+// Perguntas em perguntas-projetor.js. Quem apresenta clica na resposta que a turma escolher.
 (function () {
   const palco = document.getElementById("palco");
   const abrir = document.getElementById("palco-abrir");
-  if (!palco || !abrir || typeof PERGUNTAS === "undefined") return;
+  // Usa as perguntas do perguntas-projetor.js; se esse ficheiro faltar, usa as do quiz normal.
+  const PERGUNTAS = typeof PERGUNTAS_PROJETOR !== "undefined" ? PERGUNTAS_PROJETOR
+    : typeof window.PERGUNTAS_QUIZ !== "undefined" ? window.PERGUNTAS_QUIZ : null;
+  const TITULO = typeof TITULO_PROJETOR !== "undefined" ? TITULO_PROJETOR : "Meteoritos";
+  if (!palco || !abrir || !PERGUNTAS) return;
   const corpo = document.getElementById("palco-corpo");
   const contador = document.getElementById("palco-n");
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -20,7 +24,7 @@
     contador.textContent = `${PERGUNTAS.length} perguntas`;
     corpo.innerHTML = `<div class="palco-centro">
         <p class="palco-pre">Quiz da turma</p>
-        <h2 class="palco-titulo">Meteoritos</h2>
+        <h2 class="palco-titulo">${esc(TITULO)}</h2>
         <button class="btn palco-btn" type="button" data-seguinte>Começar</button>
       </div>`;
     corpo.querySelector("[data-seguinte]").addEventListener("click", () => mostrar());

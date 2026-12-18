@@ -27,6 +27,7 @@ const PERGUNTAS = [
     respostas: ["Pedras do meteorito", "Um incêndio", "Estilhaços de vidro", "Uma inundação"], certa: 2,
     porque: "A onda de choque partiu vidros e feriu mais de 1 600 pessoas, quase todas com estilhaços." },
 ];
+window.PERGUNTAS_QUIZ = PERGUNTAS;
 
 (function () {
   const box = document.getElementById("quiz-box");
