@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Responder ao quiz</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f7f4ee">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231f1b16'/><circle cx='50' cy='50' r='18' fill='%23c98a4a'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="trabalho.css">
+</head>
+<body>
+  <!-- Página que os alunos abrem no telemóvel para responder ao quiz do projetor -->
+  <main class="aluno">
+    <div class="aluno-topo">
+      <span id="aluno-sala">Quiz da turma</span>
+      <span id="aluno-pontos"></span>
+    </div>
+    <div class="aluno-corpo" id="aluno-corpo" aria-live="polite">
+      <p>A carregar…</p>
+    </div>
+  </main>
+  <script src="sala.js"></script>
+  <script src="aluno.js"></script>
+</body>
+</html>
