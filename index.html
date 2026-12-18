@@ -209,8 +209,28 @@
         <p>Escolhe uma resposta em cada pergunta. No fim aparece quantas acertaste.</p>
       </header>
       <div class="quiz reveal" id="quiz-box" aria-live="polite"></div>
-      <p class="todo reveal">Acrescentem perguntas no ficheiro quiz.js (há 3 de exemplo).</p>
+      <p class="todo reveal">Acrescentem perguntas no ficheiro quiz.js (há 8 de exemplo).</p>
+
+      <div class="palco-intro reveal">
+        <h3>Quiz para a turma, no projetor</h3>
+        <p>As mesmas perguntas em letra grande, sem telemóveis. A turma diz a resposta (ou joga em duas equipas) e quem apresenta clica nela.</p>
+        <button class="btn" type="button" id="palco-abrir">Abrir no ecrã inteiro</button>
+      </div>
     </section>
+
+    <!-- ===== QUIZ NO PROJETOR (abre por cima da página) ===== -->
+    <div class="palco" id="palco" hidden role="dialog" aria-modal="true" aria-label="Quiz no projetor">
+      <div class="palco-topo">
+        <span class="palco-n" id="palco-n"></span>
+        <div class="palco-equipas">
+          <div class="equipa"><span>Equipa A</span><button type="button" data-eq="0" data-d="-1" aria-label="Tirar um ponto à equipa A">−</button><b id="pontos-0">0</b><button type="button" data-eq="0" data-d="1" aria-label="Dar um ponto à equipa A">+</button></div>
+          <div class="equipa"><span>Equipa B</span><button type="button" data-eq="1" data-d="-1" aria-label="Tirar um ponto à equipa B">−</button><b id="pontos-1">0</b><button type="button" data-eq="1" data-d="1" aria-label="Dar um ponto à equipa B">+</button></div>
+        </div>
+        <button class="palco-fechar" type="button" id="palco-fechar" aria-label="Fechar o quiz">Fechar ✕</button>
+      </div>
+      <div class="palco-corpo" id="palco-corpo" aria-live="polite"></div>
+      <p class="palco-dica">Teclas: 1 a 4 para responder · Enter para avançar · Esc para sair</p>
+    </div>
 
     <!-- ===== 09 CONCLUSÃO ===== -->
     <section id="conclusao" class="section">
@@ -251,5 +271,6 @@
 
   <script src="script.js"></script>
   <script src="quiz.js"></script>
+  <script src="projetor.js"></script>
 </body>
 </html>
