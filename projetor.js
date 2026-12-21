@@ -89,8 +89,17 @@
     etiquetaSala.innerHTML = `Código <b>${esc(sala.codigo)}</b> · ${n} ${n === 1 ? "aluno" : "alunos"}`;
     const lista = corpo.querySelector("[data-alunos]");
     if (lista) {
-      lista.innerHTML = n ? [...sala.alunos.values()].map(a => `<li>${esc(a.nome)}</li>`).join("")
-        : `<li class="vazio">Ainda ninguém entrou</li>`;
+      // Só acrescenta os nomes novos, para cada um entrar com animação sem os outros piscarem.
+      if (!n) lista.innerHTML = `<li class="vazio">Ainda ninguém entrou</li>`;
+      else {
+        lista.querySelector(".vazio")?.remove();
+        const nomes = [...sala.alunos.values()].map(a => a.nome);
+        const li = lista.children;
+        nomes.forEach((nome, k) => {
+          if (!li[k]) lista.insertAdjacentHTML("beforeend", `<li class="novo">${esc(nome)}</li>`);
+          else if (li[k].textContent !== nome) li[k].textContent = nome;
+        });
+      }
     }
     const quantos = corpo.querySelector("[data-respostas]");
     if (quantos) quantos.textContent = `${sala.respostas.size} de ${n} ${sala.respostas.size === 1 ? "respondeu" : "responderam"}`;
@@ -338,7 +347,7 @@
     if (sala) {
       const lista = classificacao();
       enviarEstado({ fase: "fim", top: lista.slice(0, 5).map(x => ({ nome: x.nome, pontos: x.pontos, lugar: x.lugar })), res: resultados(lista) });
-      corpo.innerHTML = `<div class="palco-centro">
+      corpo.innerHTML = `<div class="palco-centro palco-podio">
           <p class="palco-pre">Acabou o quiz</p>
           <h2 class="palco-titulo">${lista.length ? "Pódio" : "Obrigado!"}</h2>
           ${lista.length ? tabelaHtml(lista, false) : ""}
@@ -357,6 +366,18 @@
         </div>`;
     }
     corpo.querySelector("[data-de-novo]").addEventListener("click", inicio);
+    if (sala && sala.alunos.size) confetes(corpo);
+  }
+
+  // Confetes com as cores das opções (sem bibliotecas).
+  function confetes(onde) {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const caixa = document.createElement("div");
+    caixa.className = "confetes";
+    caixa.innerHTML = Array.from({ length: 60 }, (_, k) =>
+      `<i class="op-${k % 4}" style="left:${Math.random() * 100}%;animation-delay:${(Math.random() * 1.2).toFixed(2)}s;animation-duration:${(2.4 + Math.random() * 1.6).toFixed(2)}s;--rodar:${Math.round(Math.random() * 720 - 360)}deg"></i>`).join("");
+    onde.appendChild(caixa);
+    setTimeout(() => caixa.remove(), 5000);
   }
 
   palco.querySelectorAll("[data-eq]").forEach(b => b.addEventListener("click", () => {

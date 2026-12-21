@@ -221,6 +221,18 @@
           `<li><span>${Number(x.lugar) || k + 1}.º</span><b>${esc(x.nome)}</b><span>${Number(x.pontos) || 0}</span></li>`).join("")}</ol>` : ""}`;
     }
     mostrarPontos();
+    if ((est.fase === "revelada" && corpo.querySelector(".aluno-resultado.bem")) || (est.fase === "fim" && jogo.lugar === 1)) confetes();
+  }
+
+  // Confetes com as cores das opções (sem bibliotecas).
+  function confetes() {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const caixa = document.createElement("div");
+    caixa.className = "confetes";
+    caixa.innerHTML = Array.from({ length: 36 }, (_, k) =>
+      `<i class="op-${k % 4}" style="left:${Math.random() * 100}%;animation-delay:${(Math.random() * 0.6).toFixed(2)}s;animation-duration:${(2 + Math.random() * 1.2).toFixed(2)}s;--rodar:${Math.round(Math.random() * 720 - 360)}deg"></i>`).join("");
+    document.body.appendChild(caixa);
+    setTimeout(() => caixa.remove(), 4000);
   }
 
   ecraEntrar();

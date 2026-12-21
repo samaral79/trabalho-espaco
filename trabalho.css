@@ -234,3 +234,55 @@ body.palco-aberto { overflow: hidden; }
   .palco-opcoes { grid-template-columns: 1fr; }
   .palco-dica { display: none; }
 }
+
+/* ===== Animações do quiz (mesmas cores; desligam-se com "reduzir movimento") ===== */
+@keyframes q-subir { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes q-pop { 0% { opacity: 0; transform: scale(.7); } 70% { opacity: 1; transform: scale(1.05); } 100% { transform: scale(1); } }
+@keyframes q-pulsar { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+@keyframes q-salto { 0% { transform: scale(1); } 40% { transform: scale(1.06); } 70% { transform: scale(.98); } 100% { transform: scale(1); } }
+@keyframes q-abanar { 0%, 100% { transform: none; } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@keyframes q-cair { from { transform: translateY(-10vh) rotate(0); opacity: 1; } to { transform: translateY(110vh) rotate(var(--rodar, 360deg)); opacity: .9; } }
+@keyframes q-flutuar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+.palco-corpo > *, .palco-centro > *, .palco-entrar > * { animation: q-subir .5s var(--ease) both; }
+.palco-centro > :nth-child(2) { animation-delay: .08s; }
+.palco-centro > :nth-child(3) { animation-delay: .16s; }
+.palco-centro > :nth-child(4) { animation-delay: .24s; }
+.palco-entrar > :nth-child(2) { animation-delay: .12s; }
+.palco-titulo { animation: q-pop .7s var(--ease) both !important; }
+.palco-qr { animation: q-pop .6s var(--ease) both !important; }
+.palco-codigo { animation: q-flutuar 3s ease-in-out infinite; }
+.palco-alunos li.novo { animation: q-pop .45s var(--ease) both; }
+
+.palco-opcoes button, .aluno-opcoes button { animation: q-pop .45s var(--ease) both; }
+.palco-opcoes button.op-1, .aluno-opcoes button.op-1 { animation-delay: .08s; }
+.palco-opcoes button.op-2, .aluno-opcoes button.op-2 { animation-delay: .16s; }
+.palco-opcoes button.op-3, .aluno-opcoes button.op-3 { animation-delay: .24s; }
+.palco-opcoes button.certa { animation: q-salto .6s var(--ease) both; }
+.palco-opcoes .votos { animation: q-pop .4s var(--ease) .2s both; }
+.palco-relogio, .aluno-tempo { transition: background-color .3s var(--ease); }
+.palco-relogio.pouco, .aluno-tempo.pouco { animation: q-pulsar 1s ease-in-out infinite; }
+
+.palco-tabela li { animation: q-subir .45s var(--ease) both; }
+.palco-tabela li:nth-child(2) { animation-delay: .1s; }
+.palco-tabela li:nth-child(3) { animation-delay: .2s; }
+.palco-tabela li:nth-child(4) { animation-delay: .3s; }
+.palco-tabela li:nth-child(5) { animation-delay: .4s; }
+.palco-podio .palco-tabela li:first-child { background: var(--accent); color: var(--paper); transform-origin: center; }
+.palco-podio .palco-tabela li:first-child span { color: var(--paper); }
+.palco-tabela small { display: inline-block; animation: q-pop .5s var(--ease) .5s both; }
+
+.aluno-corpo > * { animation: q-subir .4s var(--ease) both; }
+.aluno-opcoes button:active:not(:disabled) { transform: scale(.96); }
+.aluno-opcoes button { transition: opacity .25s var(--ease), transform .1s var(--ease), box-shadow .25s var(--ease); }
+.aluno-resultado { animation: q-pop .5s var(--ease) both; }
+.aluno-resultado.mal { animation: q-pop .5s var(--ease) both, q-abanar .4s ease .5s; }
+.aluno-grande { animation: q-pop .7s var(--ease) both; }
+
+.confetes { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 300; }
+.confetes i { position: absolute; top: 0; width: 10px; height: 16px; border-radius: 2px; animation: q-cair 3s linear both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .palco *, .aluno * { animation: none !important; }
+  .confetes { display: none; }
+}
