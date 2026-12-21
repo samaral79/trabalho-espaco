@@ -20,7 +20,7 @@ Carrega em **Responder no telemóvel** (na página ou dentro do quiz). Aparece u
 
 1. Aparece só a pergunta (5 segundos para ler).
 2. Aparecem as opções com o tempo a contar (20 segundos). Cada aluno toca na resposta no telemóvel; só conta a primeira.
-3. Quando o tempo acaba (ou toda a gente respondeu), aparece a resposta certa e os pontos contam sozinhos: certa logo no início vale 1000, certa no último segundo vale 500, errada vale 0.
+3. Quando o tempo acaba (ou toda a gente respondeu), aparece a resposta certa e os pontos contam sozinhos: certa logo no início vale 1000 e vai descendo até quase zero aos 10 segundos (depois disso uma certa vale 10), errada vale 0.
 4. Classificação, e passa-se à próxima pergunta. No fim aparece o pódio.
 
 Para mudar o tempo de uma pergunta, acrescenta `tempo: 30` (segundos) ao bloco dela em `perguntas-projetor.js`.

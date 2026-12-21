@@ -20,7 +20,11 @@
   // Tempos do modo telemóvel (segundos). Cada pergunta pode ter o seu "tempo" em perguntas-projetor.js.
   const TEMPO_LEITURA = window.TEMPO_LEITURA ?? 5;
   const TEMPO_RESPOSTA = window.TEMPO_RESPOSTA ?? 20;
-  const PONTOS_MAX = 1000; // resposta certa logo no início; certa no último segundo vale metade
+  // Pontos de uma resposta certa: 1000 logo no início, descem até quase zero ao fim de TEMPO_PONTOS segundos
+  // (depois disso uma certa ainda vale PONTOS_MIN, para contar mais do que uma errada, que vale 0).
+  const PONTOS_MAX = 1000;
+  const PONTOS_MIN = 10;
+  const TEMPO_PONTOS = window.TEMPO_PONTOS ?? 10;
   let i = 0, respondida = false;
   const pontos = [0, 0];
 
@@ -266,13 +270,12 @@
     pararRelogio();
     respondida = true;
     const q = PERGUNTAS[i];
-    const tempoMs = (q.tempo || TEMPO_RESPOSTA) * 1000;
     const votos = q.respostas.map(() => 0);
     sala.respostas.forEach(({ r, ms }, id) => {
       votos[r]++;
       if (r === q.certa) {
         const a = sala.alunos.get(id);
-        a.ganhou = Math.round(PONTOS_MAX * (1 - Math.min(ms, tempoMs) / tempoMs / 2));
+        a.ganhou = Math.max(PONTOS_MIN, Math.round(PONTOS_MAX * (1 - ms / (TEMPO_PONTOS * 1000))));
         a.pontos += a.ganhou;
       }
     });
