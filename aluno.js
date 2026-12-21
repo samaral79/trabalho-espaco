@@ -19,17 +19,33 @@
   const id = guardado("quiz-id", () => Math.random().toString(36).slice(2, 12) + Date.now().toString(36));
 
   let cliente = null, codigo = "", nome = "";
-  let jogo = { minhas: {}, contadas: [] }; // minhas: pergunta -> opção; contadas: perguntas certas
+  // minhas: pergunta -> opção escolhida; total: pontos (vêm do projetor); lugar: lugar na classificação.
+  let jogo = { minhas: {}, total: 0, lugar: 0 };
+  let relogio = null, ecraAtual = "";
 
   function guardarJogo() {
     try { sessionStorage.setItem("quiz-jogo-" + codigo, JSON.stringify(jogo)); } catch (e) { /* sem espaço: tanto faz */ }
   }
   function lerJogo() {
-    try { jogo = JSON.parse(sessionStorage.getItem("quiz-jogo-" + codigo)) || jogo; } catch (e) { /* começa do zero */ }
+    try { jogo = Object.assign(jogo, JSON.parse(sessionStorage.getItem("quiz-jogo-" + codigo))); } catch (e) { /* começa do zero */ }
   }
   function mostrarPontos() {
-    const p = jogo.contadas.length;
-    topoPontos.textContent = cliente ? `${p} ${p === 1 ? "ponto" : "pontos"}` : "";
+    topoPontos.textContent = cliente ? `${jogo.total} ${jogo.total === 1 ? "ponto" : "pontos"}` : "";
+  }
+  function pararRelogio() { if (relogio) { clearInterval(relogio); relogio = null; } }
+
+  // Conta para trás no elemento [data-tempo] a partir dos segundos que faltam.
+  function contar(segundos) {
+    pararRelogio();
+    const ate = Date.now() + segundos * 1000;
+    const el = corpo.querySelector("[data-tempo]");
+    const passo = () => {
+      const falta = Math.max(0, Math.ceil((ate - Date.now()) / 1000));
+      if (el) { el.textContent = falta; el.classList.toggle("pouco", falta <= 5); }
+      if (!falta) pararRelogio();
+    };
+    passo();
+    relogio = setInterval(passo, 250);
   }
 
   // ----- Entrar -----
@@ -113,29 +129,43 @@
   }
 
   // ----- Ecrãs do jogo -----
+  // Só conta a primeira resposta (como no Kahoot), por isso os botões ficam bloqueados depois de tocar.
   function responder(n, r) {
+    if (jogo.minhas[n] !== undefined) return;
     jogo.minhas[n] = r;
     guardarJogo();
     cliente.publish(Sala.topico(codigo, "resp"), JSON.stringify({ id, nome, n, r }), { qos: 1 });
     corpo.querySelector(".aluno-opcoes").classList.add("enviada");
-    corpo.querySelectorAll(".aluno-opcoes button").forEach(b => b.classList.toggle("escolhida", +b.dataset.r === r));
-    corpo.querySelector("[data-enviada]").textContent = `Enviaste a ${LETRAS[r]}. Podes mudar até o professor revelar.`;
+    corpo.querySelectorAll(".aluno-opcoes button").forEach(b => {
+      b.disabled = true;
+      b.classList.toggle("escolhida", +b.dataset.r === r);
+    });
+    corpo.querySelector("[data-enviada]").textContent = `Enviaste a ${LETRAS[r]}. Agora espera pelo fim do tempo.`;
   }
 
   function opcoes(est, revelar) {
-    return `<div class="aluno-opcoes${jogo.minhas[est.n] !== undefined ? " enviada" : ""}">${est.respostas.map((t, r) => {
+    const ja = jogo.minhas[est.n] !== undefined;
+    return `<div class="aluno-opcoes${ja ? " enviada" : ""}">${est.respostas.map((t, r) => {
       const minha = jogo.minhas[est.n] === r;
       const cls = [`op-${r}`, minha ? "escolhida" : "", revelar && r === est.certa ? "certa" : "", revelar && minha && r !== est.certa ? "errada" : ""].join(" ");
-      return `<button type="button" class="${cls}" data-r="${r}"${revelar ? " disabled" : ""}><span class="letra">${LETRAS[r]}</span><span>${esc(t)}</span></button>`;
+      return `<button type="button" class="${cls}" data-r="${r}"${revelar || ja ? " disabled" : ""}><span class="letra">${LETRAS[r]}</span><span>${esc(t)}</span></button>`;
     }).join("")}</div>`;
+  }
+
+  // Lê os meus resultados ([pontos desta pergunta, total, lugar]) que o projetor manda.
+  function meusResultados(est) {
+    const r = est.res && Array.isArray(est.res[id]) ? est.res[id].map(x => Math.max(0, Number(x) || 0)) : null;
+    if (r) { jogo.total = r[1]; jogo.lugar = r[2]; guardarJogo(); }
+    return r;
   }
 
   function desenhar(msg) {
     if (!msg.length) {
+      pararRelogio();
       cliente.end(true);
       cliente = null;
       mostrarPontos();
-      corpo.innerHTML = `<h1>O quiz fechou</h1><p>Obrigado por jogares! Fizeste ${jogo.contadas.length} ${jogo.contadas.length === 1 ? "ponto" : "pontos"}.</p>
+      corpo.innerHTML = `<h1>O quiz fechou</h1><p>Obrigado por jogares! Fizeste ${jogo.total} ${jogo.total === 1 ? "ponto" : "pontos"}.</p>
         <button class="btn" type="button" data-outra>Entrar noutra sala</button>`;
       corpo.querySelector("[data-outra]").addEventListener("click", () => { codigo = ""; ecraEntrar(); });
       return;
@@ -144,37 +174,51 @@
     if (!est || est.v !== 1) return;
     // Os números vêm de fora: garante que são mesmo números antes de os pôr na página.
     est.n = Number(est.n) || 0; est.total = Number(est.total) || 0; est.certa = Number(est.certa) || 0;
+    const restam = Math.min(Math.max(Number(est.restam) || 0, 0), 300);
+    // O projetor volta a mandar o mesmo estado quando alguém entra: aí só se acerta o relógio.
+    const chave = est.fase + ":" + est.n;
+    if (chave === ecraAtual && (est.fase === "leitura" || est.fase === "pergunta")) {
+      if (corpo.querySelector("[data-tempo]")) contar(restam);
+      return;
+    }
+    ecraAtual = chave;
+    pararRelogio();
     if (est.fase === "espera") {
-      jogo = { minhas: {}, contadas: [] }; // começou (ou recomeçou) um jogo
+      jogo = { minhas: {}, total: 0, lugar: 0 }; // começou (ou recomeçou) um jogo
       guardarJogo();
       corpo.innerHTML = `<h1>Estás dentro!</h1>
         <p>Olha para o ecrã. Quando o quiz <b>${esc(est.titulo || "")}</b> começar, as perguntas aparecem aqui.</p>`;
-    } else if (est.fase === "pergunta" && Array.isArray(est.respostas)) {
-      const ja = jogo.minhas[est.n];
+    } else if (est.fase === "leitura") {
       corpo.innerHTML = `<p>Pergunta ${est.n + 1} de ${est.total}</p>
         <h2>${esc(est.pergunta)}</h2>
+        <p>Prepara-te: as opções aparecem daqui a pouco.</p>`;
+    } else if (est.fase === "pergunta" && Array.isArray(est.respostas)) {
+      const ja = jogo.minhas[est.n];
+      corpo.innerHTML = `<div class="aluno-cabeca"><span>Pergunta ${est.n + 1} de ${est.total}</span><span class="aluno-tempo" data-tempo></span></div>
+        <h2>${esc(est.pergunta)}</h2>
         ${opcoes(est, false)}
-        <p data-enviada>${ja !== undefined ? `Enviaste a ${LETRAS[ja]}. Podes mudar até o professor revelar.` : "Toca na tua resposta."}</p>`;
+        <p data-enviada>${ja !== undefined ? `Enviaste a ${LETRAS[ja]}. Agora espera pelo fim do tempo.` : "Toca na tua resposta. Mais rápido dá mais pontos!"}</p>`;
       corpo.querySelectorAll(".aluno-opcoes button").forEach(b => b.addEventListener("click", () => responder(est.n, +b.dataset.r)));
+      contar(restam || Number(est.duracao) || 20);
     } else if (est.fase === "revelada" && Array.isArray(est.respostas)) {
       const minha = jogo.minhas[est.n];
-      const acertou = minha === est.certa;
-      if (acertou && !jogo.contadas.includes(est.n)) { jogo.contadas.push(est.n); guardarJogo(); }
-      const titulo = minha === undefined ? "Não respondeste" : acertou ? "Certo! +1 ponto" : "Desta vez não";
+      const r = meusResultados(est);
+      const ganhou = r ? r[0] : 0;
+      const titulo = minha === undefined ? "Não respondeste" : ganhou ? `Certo! +${ganhou} pontos` : "Desta vez não";
       corpo.innerHTML = `<p>Pergunta ${est.n + 1} de ${est.total}</p>
-        <div class="aluno-resultado ${minha === undefined ? "" : acertou ? "bem" : "mal"}">
+        <div class="aluno-resultado ${minha === undefined ? "" : ganhou ? "bem" : "mal"}">
           <b>${titulo}</b>
           <p>A certa era a ${LETRAS[est.certa]}. ${esc(est.porque || "")}</p>
+          ${r ? `<p>Tens ${r[1]} pontos e estás em <b>${r[2]}.º lugar</b>.</p>` : ""}
         </div>
         ${opcoes(est, true)}`;
     } else if (est.fase === "fim") {
-      const p = jogo.contadas.length;
+      const r = meusResultados(est);
       const top = Array.isArray(est.top) ? est.top.slice(0, 5) : [];
       corpo.innerHTML = `<h1>Acabou!</h1>
-        <p>Acertaste</p>
-        <p class="aluno-grande">${p} de ${est.total}</p>
+        ${r ? `<p>Ficaste em</p><p class="aluno-grande">${r[2]}.º</p><p>com ${r[1]} pontos.</p>` : `<p>Obrigado por jogares!</p>`}
         ${top.length ? `<p>Pódio no ecrã:</p><ol class="palco-tabela">${top.map((x, k) =>
-          `<li><span>${k + 1}.º</span><b>${esc(x.nome)}</b><span>${Number(x.pontos) || 0}</span></li>`).join("")}</ol>` : ""}`;
+          `<li><span>${Number(x.lugar) || k + 1}.º</span><b>${esc(x.nome)}</b><span>${Number(x.pontos) || 0}</span></li>`).join("")}</ol>` : ""}`;
     }
     mostrarPontos();
   }

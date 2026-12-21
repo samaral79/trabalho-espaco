@@ -16,7 +16,14 @@ Ver [COMO-PREENCHER.md](COMO-PREENCHER.md) para os passos.
 
 ## Quiz com telemóveis
 
-No quiz do projetor, carrega em **Responder no telemóvel**. Aparece um QR e um código de 4 letras. Os alunos leem o QR (ou abrem `aluno.html` e escrevem o código), põem uma alcunha e respondem no telemóvel. No projetor vês quantos já responderam, carregas em **Revelar resposta** e no fim aparece o pódio.
+Carrega em **Responder no telemóvel** (na página ou dentro do quiz). Aparece um QR e um código de 4 letras. Os alunos leem o QR (ou abrem `aluno.html` e escrevem o código) e põem uma alcunha. Depois funciona como o Kahoot:
+
+1. Aparece só a pergunta (5 segundos para ler).
+2. Aparecem as opções com o tempo a contar (20 segundos). Cada aluno toca na resposta no telemóvel; só conta a primeira.
+3. Quando o tempo acaba (ou toda a gente respondeu), aparece a resposta certa e os pontos contam sozinhos: certa logo no início vale 1000, certa no último segundo vale 500, errada vale 0.
+4. Classificação, e passa-se à próxima pergunta. No fim aparece o pódio.
+
+Para mudar o tempo de uma pergunta, acrescenta `tempo: 30` (segundos) ao bloco dela em `perguntas-projetor.js`.
 
 - Não precisa de servidor próprio: as mensagens passam por um servidor MQTT público e gratuito (HiveMQ; se falhar, tenta EMQX e Mosquitto).
 - Só passam alcunhas e respostas. Quem souber o código pode ver os nomes, por isso o melhor é usar alcunhas ou só o primeiro nome.

@@ -169,6 +169,27 @@ body.palco-aberto { overflow: hidden; }
 .palco-tabela li span:first-child { font-family: var(--mono); color: var(--accent); }
 .palco-tabela li span:last-child { color: var(--ink-2); }
 
+/* Modo telemóvel tipo Kahoot (projetor) */
+.palco.com-telemoveis .palco-equipas { display: none; }
+.palco-leitura { gap: clamp(24px, 5vh, 48px); }
+.palco-barra { width: min(640px, 80vw); height: 10px; border-radius: 999px; background: var(--raised); overflow: hidden; }
+.palco-barra span { display: block; height: 100%; width: 100%; background: var(--accent); transition: width .1s linear; }
+.palco-cabeca { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: clamp(12px, 2vw, 32px); }
+.palco-relogio {
+  display: grid; place-items: center; width: clamp(64px, 9vw, 120px); aspect-ratio: 1; border-radius: 50%;
+  background: var(--ink); color: var(--paper); font: 500 clamp(1.75rem, 3.6vw, 3.25rem) var(--mono);
+}
+.palco-relogio.pouco { background: #9a2a1f; }
+.palco-quantos { font: 500 clamp(1rem, 1.6vw, 1.5rem) var(--mono); color: var(--ink-2); text-align: right; min-width: 7em; }
+.palco-tabela small { font: 500 .75em var(--mono); color: #2f7a4b; margin-left: 6px; }
+.aluno-cabeca { display: flex; justify-content: space-between; align-items: center; color: var(--ink-2); font: 500 .9375rem var(--mono); }
+.aluno-tempo {
+  display: grid; place-items: center; min-width: 2.6em; height: 2.6em; border-radius: 50%;
+  background: var(--ink); color: var(--paper); font: 500 1.125rem var(--mono);
+}
+.aluno-tempo.pouco { background: #9a2a1f; }
+.aluno-tempo:empty { display: none; }
+
 /* Página do aluno (aluno.html) */
 .aluno { min-height: 100dvh; display: flex; flex-direction: column; padding: 20px 16px 28px; max-width: 560px; margin: 0 auto; }
 .aluno-topo { display: flex; justify-content: space-between; align-items: center; gap: 12px; font: 500 .9375rem var(--mono); color: var(--ink-2); }
@@ -207,6 +228,8 @@ body.palco-aberto { overflow: hidden; }
 .aluno-grande { font: 500 clamp(3rem, 16vw, 5rem)/1 var(--mono); color: var(--accent); }
 
 @media (max-width: 760px) {
+  .palco-cabeca { grid-template-columns: auto 1fr; }
+  .palco-quantos { grid-column: 1 / -1; text-align: left; }
   .palco-intro { margin-left: 0; padding: 20px; }
   .palco-opcoes { grid-template-columns: 1fr; }
   .palco-dica { display: none; }
