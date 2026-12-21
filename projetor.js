@@ -50,6 +50,10 @@
       a = { nome, pontos: 0 };
       sala.alunos.set(d.id, a);
     } else a.nome = nome;
+    // Quem entra (ou volta a entrar) recebe logo o estado atual, mesmo que o servidor não o tenha guardado.
+    if (topico.endsWith("/entrar") && sala.estado && !sala.reenvio) {
+      sala.reenvio = setTimeout(() => { if (sala) { sala.reenvio = null; enviarEstado(sala.estado); } }, 300);
+    }
     if (topico.endsWith("/resp") && sala.estado?.fase === "pergunta" && d.n === i
         && Number.isInteger(d.r) && d.r >= 0 && d.r < PERGUNTAS[i].respostas.length) {
       sala.respostas.set(d.id, d.r); // pode mudar de ideias até revelar
@@ -248,13 +252,16 @@
     abrir.focus();
   }
 
-  abrir.addEventListener("click", () => {
+  function abrirPalco(comTelemoveis) {
     palco.hidden = false;
     document.body.classList.add("palco-aberto");
     inicio();
     if (palco.requestFullscreen) palco.requestFullscreen().catch(() => {});
     corpo.querySelector("button")?.focus();
-  });
+    if (comTelemoveis && !sala) ligarTelemoveis();
+  }
+  abrir.addEventListener("click", () => abrirPalco(false));
+  document.getElementById("palco-abrir-tel")?.addEventListener("click", () => abrirPalco(true));
   document.getElementById("palco-fechar").addEventListener("click", fechar);
   // Se sair do ecrã inteiro com Esc, fecha o quiz também.
   document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && !palco.hidden) fechar(); });

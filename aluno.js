@@ -7,7 +7,6 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const LETRAS = ["A", "B", "C", "D"];
   const params = new URLSearchParams(location.search);
-  const servidorDoLink = Math.min(Math.max(parseInt(params.get("s"), 10) || 0, 0), Sala.SERVIDORES.length - 1);
 
   // Guarda-se só neste separador do browser: um id ao calhas e as respostas dadas.
   function guardado(chave, criar) {
@@ -64,32 +63,45 @@
     });
   }
 
-  // Liga a um servidor e espera pelo estado da sala (fica guardado lá pelo projetor).
-  function procurarSala(s, c) {
-    return Sala.ligar(Sala.SERVIDORES[s]).then(cl => new Promise((ok, falha) => {
-      const topico = Sala.topico(c, "estado");
-      const t = setTimeout(() => { cl.end(true); falha(new Error("sala não encontrada")); }, 4000);
-      const ouvir = (tp, msg) => {
-        if (tp !== topico || !msg.length) return;
+  // Procura a sala em todos os servidores ao mesmo tempo. Em cada um, diz "olá" à sala
+  // e espera que o projetor responda com o estado do quiz. Fica com o primeiro que responder.
+  function procurarSala(c, n) {
+    const topico = Sala.topico(c, "estado");
+    return new Promise((ok, falha) => {
+      const clientes = [];
+      let acabou = false, ligados = 0, falhados = 0;
+      const fim = (erro, vencedor, msg) => {
+        if (acabou) return;
+        acabou = true;
         clearTimeout(t);
-        cl.removeListener("message", ouvir);
-        ok({ cl, primeiro: msg });
+        clientes.forEach(cl => { if (cl !== vencedor) cl.end(true); });
+        erro ? falha(erro) : ok({ cl: vencedor, primeiro: msg });
       };
-      cl.on("message", ouvir);
-      cl.subscribe(topico, { qos: 1 });
-    }));
+      const t = setTimeout(() => fim(new Error(ligados
+        ? `Não encontrei a sala ${c}. Confirma o código no ecrã e se o quiz já está aberto no projetor.`
+        : "Não consegui ligar a nenhum servidor de mensagens. Experimenta outra rede ou os dados móveis.")), 12000);
+      Sala.SERVIDORES.forEach((url, s) => {
+        Sala.ligar(url).then(cl => {
+          if (acabou) return cl.end(true);
+          clientes.push(cl);
+          ligados++;
+          cl.on("message", (tp, msg) => { if (tp === topico && msg.length) fim(null, cl, msg); });
+          cl.subscribe(topico, { qos: 1 }, () => {
+            // Pede ao projetor para voltar a mandar o estado (caso o servidor não o tenha guardado).
+            cl.publish(Sala.topico(c, "entrar"), JSON.stringify({ id, nome: n }), { qos: 1 });
+          });
+        }, () => {
+          if (++falhados === Sala.SERVIDORES.length) fim(new Error("Não consegui ligar a nenhum servidor de mensagens. Experimenta outra rede ou os dados móveis."));
+        });
+      });
+    });
   }
 
   async function entrar(c, n) {
     codigo = c; nome = n;
     corpo.innerHTML = `<h2>A procurar a sala ${esc(c)}…</h2>`;
-    let achou = null;
-    for (let k = 0; k < Sala.SERVIDORES.length && !achou; k++) {
-      try { achou = await procurarSala((servidorDoLink + k) % Sala.SERVIDORES.length, c); } catch (e) { /* tenta o próximo */ }
-    }
-    if (!achou) {
-      return ecraEntrar(`Não encontrei a sala ${c}. Confirma o código no ecrã e se o quiz já está aberto. Se a rede da escola não deixar, experimenta com dados móveis.`);
-    }
+    let achou;
+    try { achou = await procurarSala(c, n); } catch (e) { return ecraEntrar(e.message); }
     cliente = achou.cl;
     lerJogo();
     topoSala.innerHTML = `Sala <b>${esc(c)}</b> · ${esc(n)}`;

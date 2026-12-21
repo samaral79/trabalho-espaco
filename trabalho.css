@@ -90,6 +90,7 @@ section > .todo { margin-top: 24px; }
 .palco-intro { max-width: 680px; margin: 32px 0 0 232px; padding: 32px; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--raised); }
 .palco-intro h3 { margin-bottom: 8px; }
 .palco-intro p { margin: 0 0 20px; color: var(--ink-2); }
+.palco-intro-botoes { display: flex; flex-wrap: wrap; gap: 12px; }
 body.palco-aberto { overflow: hidden; }
 .palco {
   position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column;

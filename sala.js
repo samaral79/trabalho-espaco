@@ -4,19 +4,14 @@
 // O projetor cria uma sala com um código; os telemóveis entram com esse código.
 // Só passam nomes (alcunhas) e respostas, por isso pede aos alunos para não usarem o nome completo.
 window.Sala = (function () {
-  // Servidores tentados por ordem. Se o primeiro não responder, tenta o seguinte.
+  // Servidores públicos. O projetor tenta-os todos ao mesmo tempo e usa o primeiro que responder.
   const SERVIDORES = window.SALA_SERVIDORES || [
     "wss://broker.hivemq.com:8884/mqtt",
     "wss://broker.emqx.io:8084/mqtt",
     "wss://test.mosquitto.org:8081/mqtt",
   ];
-  // Bibliotecas carregadas só quando são precisas (versões fixas e verificadas com integrity).
-  const LIBS = {
-    mqtt: { src: "https://cdn.jsdelivr.net/npm/mqtt@5.18.0/dist/mqtt.min.js",
-      integrity: "sha384-fPaUMi3iVOFDLUr6NLsuH7txZoGCxmmPYGMA00IgHv50R98C91hlsgiFF7MR08iR" },
-    qrcode: { src: "https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.js",
-      integrity: "sha384-e9EFD6BGC90bkW9aDV5xbbBfzwN7G8YImHao2lfLVKV/hPB0E0go+H3I64h7oHtA" },
-  };
+  // Bibliotecas guardadas no próprio site (pasta lib/), carregadas só quando são precisas.
+  const LIBS = { mqtt: "lib/mqtt.min.js", qrcode: "lib/qrcode.js" };
   const PREFIXO = "orbita-quiz-v1/";
   // Sem letras que se confundem (0/O, 1/I/L).
   const ALFABETO = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
@@ -25,11 +20,9 @@ window.Sala = (function () {
     if (window[nome]) return Promise.resolve(window[nome]);
     return new Promise((ok, falha) => {
       const s = document.createElement("script");
-      s.src = LIBS[nome].src;
-      s.integrity = LIBS[nome].integrity;
-      s.crossOrigin = "anonymous";
+      s.src = LIBS[nome];
       s.onload = () => (window[nome] ? ok(window[nome]) : falha(new Error("biblioteca " + nome)));
-      s.onerror = () => falha(new Error("Não deu para carregar " + nome + " (sem internet?)"));
+      s.onerror = () => falha(new Error("Não deu para carregar " + LIBS[nome] + "."));
       document.head.appendChild(s);
     });
   }
@@ -55,13 +48,23 @@ window.Sala = (function () {
     }));
   }
 
-  // Tenta os servidores por ordem e devolve { cliente, servidor } do primeiro que ligar.
-  async function ligarAoPrimeiro(inicio = 0) {
-    for (let k = 0; k < SERVIDORES.length; k++) {
-      const s = (inicio + k) % SERVIDORES.length;
-      try { return { cliente: await ligar(SERVIDORES[s]), servidor: s }; } catch (e) { /* tenta o próximo */ }
-    }
-    throw new Error("Nenhum servidor de mensagens respondeu. A rede da escola pode estar a bloquear.");
+  // Tenta os servidores todos ao mesmo tempo e fica com o primeiro que ligar
+  // (começa pelo indicado em `preferido`, se houver). Devolve { cliente, servidor }.
+  function ligarAoPrimeiro() {
+    return carregar("mqtt").then(() => new Promise((ok, falha) => {
+      let ganhou = false, falharam = 0;
+      SERVIDORES.forEach((url, s) => {
+        ligar(url).then(cliente => {
+          if (ganhou) return cliente.end(true); // já há outro ligado
+          ganhou = true;
+          ok({ cliente, servidor: s });
+        }, () => {
+          if (++falharam === SERVIDORES.length) {
+            falha(new Error("Nenhum servidor de mensagens respondeu. A rede pode estar a bloquear; experimenta outra rede ou os dados móveis."));
+          }
+        });
+      });
+    }));
   }
 
   function ler(msg) {
