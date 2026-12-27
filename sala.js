@@ -27,10 +27,20 @@ window.Sala = (function () {
     });
   }
 
-  function novoCodigo() {
+  // A primeira letra do código diz em que servidor está a sala. Assim o telemóvel vai direto ao
+  // servidor certo (com o QR ou com o código escrito à mão) e não entra numa sala com o mesmo
+  // código que outra turma tenha aberto noutro servidor.
+  function novoCodigo(servidor) {
     const n = new Uint32Array(4);
     crypto.getRandomValues(n);
-    return Array.from(n, x => ALFABETO[x % ALFABETO.length]).join("");
+    const primeiras = [...ALFABETO].filter((_, k) => k % SERVIDORES.length === servidor);
+    return Array.from(n, (x, k) => (k ? ALFABETO[x % ALFABETO.length] : primeiras[x % primeiras.length])).join("");
+  }
+
+  // Número do servidor onde está a sala, ou -1 se o código não puder existir.
+  function servidorDoCodigo(codigo) {
+    const k = ALFABETO.indexOf(codigo[0]);
+    return k < 0 ? -1 : k % SERVIDORES.length;
   }
 
   function limparCodigo(c) {
@@ -71,5 +81,5 @@ window.Sala = (function () {
     try { return JSON.parse(msg.toString()); } catch (e) { return null; }
   }
 
-  return { SERVIDORES, carregar, novoCodigo, limparCodigo, topico, ligar, ligarAoPrimeiro, ler };
+  return { SERVIDORES, carregar, novoCodigo, servidorDoCodigo, limparCodigo, topico, ligar, ligarAoPrimeiro, ler };
 })();

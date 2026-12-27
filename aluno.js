@@ -42,10 +42,17 @@
     const passo = () => {
       const falta = Math.max(0, Math.ceil((ate - Date.now()) / 1000));
       if (el) { el.textContent = falta; el.classList.toggle("pouco", falta <= 5); }
-      if (!falta) pararRelogio();
+      if (!falta) { pararRelogio(); fecharRespostas(); }
     };
     passo();
     relogio = setInterval(passo, 250);
+  }
+
+  // Acabou o tempo: quem ainda não respondeu já não pode responder (o projetor não aceitava).
+  function fecharRespostas() {
+    if (!corpo.querySelector(".aluno-opcoes:not(.enviada)")) return;
+    corpo.querySelectorAll(".aluno-opcoes button").forEach(b => { b.disabled = true; });
+    corpo.querySelector("[data-enviada]").textContent = "O tempo acabou.";
   }
 
   // ----- Entrar -----
@@ -79,36 +86,29 @@
     });
   }
 
-  // Procura a sala em todos os servidores ao mesmo tempo. Em cada um, diz "olá" à sala
-  // e espera que o projetor responda com o estado do quiz. Fica com o primeiro que responder.
-  function procurarSala(c, n) {
+  // Procura a sala no servidor que o código indica (o projetor só está nesse). Diz "olá" à sala
+  // e espera que o projetor responda com o estado do quiz.
+  async function procurarSala(c, n) {
     const topico = Sala.topico(c, "estado");
+    const naoHa = `Não encontrei a sala ${c}. Confirma o código no ecrã e se o quiz já está aberto no projetor.`;
+    const servidor = Sala.servidorDoCodigo(c);
+    if (servidor < 0) throw new Error(naoHa);
+    let cl;
+    try { cl = await Sala.ligar(Sala.SERVIDORES[servidor]); } catch (e) {
+      throw new Error("Não consegui ligar ao servidor de mensagens. Experimenta outra rede ou os dados móveis.");
+    }
     return new Promise((ok, falha) => {
-      const clientes = [];
-      let acabou = false, ligados = 0, falhados = 0;
-      const fim = (erro, vencedor, msg) => {
-        if (acabou) return;
-        acabou = true;
+      const t = setTimeout(() => { cl.end(true); falha(new Error(naoHa)); }, 8000);
+      const ouvir = (tp, msg) => {
+        if (tp !== topico || !msg.length) return;
         clearTimeout(t);
-        clientes.forEach(cl => { if (cl !== vencedor) cl.end(true); });
-        erro ? falha(erro) : ok({ cl: vencedor, primeiro: msg });
+        cl.removeListener("message", ouvir);
+        ok({ cl, primeiro: msg });
       };
-      const t = setTimeout(() => fim(new Error(ligados
-        ? `Não encontrei a sala ${c}. Confirma o código no ecrã e se o quiz já está aberto no projetor.`
-        : "Não consegui ligar a nenhum servidor de mensagens. Experimenta outra rede ou os dados móveis.")), 12000);
-      Sala.SERVIDORES.forEach((url, s) => {
-        Sala.ligar(url).then(cl => {
-          if (acabou) return cl.end(true);
-          clientes.push(cl);
-          ligados++;
-          cl.on("message", (tp, msg) => { if (tp === topico && msg.length) fim(null, cl, msg); });
-          cl.subscribe(topico, { qos: 1 }, () => {
-            // Pede ao projetor para voltar a mandar o estado (caso o servidor não o tenha guardado).
-            cl.publish(Sala.topico(c, "entrar"), JSON.stringify({ id, nome: n }), { qos: 1 });
-          });
-        }, () => {
-          if (++falhados === Sala.SERVIDORES.length) fim(new Error("Não consegui ligar a nenhum servidor de mensagens. Experimenta outra rede ou os dados móveis."));
-        });
+      cl.on("message", ouvir);
+      cl.subscribe(topico, { qos: 1 }, () => {
+        // Pede ao projetor para voltar a mandar o estado (caso o servidor não o tenha guardado).
+        cl.publish(Sala.topico(c, "entrar"), JSON.stringify({ id, nome: n }), { qos: 1 });
       });
     });
   }
@@ -204,7 +204,8 @@
       const minha = jogo.minhas[est.n];
       const r = meusResultados(est);
       const ganhou = r ? r[0] : 0;
-      const titulo = minha === undefined ? "Não respondeste" : ganhou ? `Certo! +${ganhou} pontos` : "Desta vez não";
+      const titulo = minha === undefined ? "Não respondeste" : ganhou ? `Certo! +${ganhou} pontos`
+        : minha === est.certa ? "Era a certa, mas chegou fora do tempo" : "Desta vez não";
       corpo.innerHTML = `<p>Pergunta ${est.n + 1} de ${est.total}</p>
         <div class="aluno-resultado ${minha === undefined ? "" : ganhou ? "bem" : "mal"}">
           <b>${titulo}</b>
