@@ -19,13 +19,13 @@ Ver [COMO-PREENCHER.md](COMO-PREENCHER.md) para os passos.
 Carrega em **Responder no telemóvel** (na página ou dentro do quiz). Aparece um QR e um código de 4 letras. Os alunos leem o QR (ou abrem `aluno.html` e escrevem o código) e põem uma alcunha. Depois funciona como o Kahoot:
 
 1. Aparece só a pergunta (5 segundos para ler).
-2. Aparecem as opções com o tempo a contar (20 segundos). Cada aluno toca na resposta no telemóvel; só conta a primeira.
+2. Aparecem as opções com o tempo a contar (20 segundos). Cada aluno toca na resposta no telemóvel; só conta a primeira, e só se chegar antes de o tempo acabar.
 3. Quando o tempo acaba (ou toda a gente respondeu), aparece a resposta certa e os pontos contam sozinhos: certa logo no início vale 1000 e vai descendo até quase zero aos 10 segundos (depois disso uma certa vale 10), errada vale 0.
 4. Classificação, e passa-se à próxima pergunta. No fim aparece o pódio.
 
 Para mudar o tempo de uma pergunta, acrescenta `tempo: 30` (segundos) ao bloco dela em `perguntas-projetor.js`.
 
-- Não precisa de servidor próprio: as mensagens passam por um servidor MQTT público e gratuito (HiveMQ; se falhar, tenta EMQX e Mosquitto).
+- Não precisa de servidor próprio: as mensagens passam por um servidor MQTT público e gratuito (HiveMQ, EMQX ou Mosquitto: o projetor usa o primeiro que responder, e a primeira letra do código diz aos telemóveis qual é).
 - Só passam alcunhas e respostas. Quem souber o código pode ver os nomes, por isso o melhor é usar alcunhas ou só o primeiro nome.
 - Precisa de internet no computador do projetor e nos telemóveis. Se a rede da escola bloquear, os alunos podem usar dados móveis.
 - Para os telemóveis entrarem, a página tem de estar aberta pelo endereço do site (não a partir do ficheiro).

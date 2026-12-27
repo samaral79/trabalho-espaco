@@ -36,12 +36,11 @@
 
   function pararRelogio() { if (relogio) { clearInterval(relogio); relogio = null; } }
 
-  function linkAluno(codigo, servidor) {
+  function linkAluno(codigo) {
     const u = new URL("aluno.html", location.href);
     u.search = "";
     u.hash = "";
     u.searchParams.set("sala", codigo);
-    if (servidor) u.searchParams.set("s", servidor);
     return u.href;
   }
 
@@ -71,7 +70,9 @@
     if (topico.endsWith("/entrar") && sala.estado && !sala.reenvio) {
       sala.reenvio = setTimeout(() => { if (sala) { sala.reenvio = null; enviarEstado(sala.estado); } }, 300);
     }
-    if (topico.endsWith("/resp") && sala.estado?.fase === "pergunta" && d.n === i && !sala.respostas.has(d.id)
+    // Depois do prazo já não conta, mesmo que a resposta certa ainda não esteja no ecrã.
+    if (topico.endsWith("/resp") && sala.estado?.fase === "pergunta" && performance.now() < sala.estado.ate
+        && d.n === i && !sala.respostas.has(d.id)
         && Number.isInteger(d.r) && d.r >= 0 && d.r < PERGUNTAS[i].respostas.length) {
       // O tempo conta-se aqui no projetor, a partir do momento em que as opções apareceram.
       sala.respostas.set(d.id, { r: d.r, ms: performance.now() - sala.inicioOpcoes });
@@ -110,7 +111,7 @@
     try {
       const [{ cliente, servidor }] = await Promise.all([Sala.ligarAoPrimeiro(), Sala.carregar("qrcode")]);
       if (palco.hidden) { cliente.end(true); return; } // fecharam o quiz entretanto
-      sala = { cliente, servidor, codigo: Sala.novoCodigo(), alunos: new Map(), respostas: new Map(), estado: null };
+      sala = { cliente, codigo: Sala.novoCodigo(servidor), alunos: new Map(), respostas: new Map(), estado: null };
       cliente.on("message", recebeu);
       cliente.subscribe([Sala.topico(sala.codigo, "entrar"), Sala.topico(sala.codigo, "resp")], { qos: 1 });
       inicio();
@@ -177,7 +178,7 @@
       sala.alunos.forEach(a => { a.pontos = 0; a.ganhou = 0; });
       sala.respostas.clear();
       enviarEstado({ fase: "espera" });
-      const link = linkAluno(sala.codigo, sala.servidor);
+      const link = linkAluno(sala.codigo);
       const local = location.protocol === "file:";
       corpo.innerHTML = `<div class="palco-entrar">
           <div class="palco-qr">${qrSvg(link)}</div>
